@@ -417,10 +417,10 @@
     </div>
   </div>
 
-  <div class="story" id="storyPanel" aria-label="牛牛澡堂经营：熟客订单与目标">
+  <div class="story" id="storyPanel" aria-label="牛子澡堂经营：熟客订单与目标">
     <div class="story-main">
       <div class="story-top">
-        <span class="day" id="storyDay">第 1 天 · 牛牛澡堂 Lv.1</span>
+        <span class="day" id="storyDay">第 1 天 · 牛子澡堂 Lv.1</span>
         <span id="storyLoan">贷款剩余 900</span>
         <span class="goal" id="storyGoal">目标：完成 2 单熟客订单</span>
       </div>
@@ -1275,7 +1275,7 @@
     x.fillStyle=gold?'#f5c518':fresh?'#f0e6d2':'#cbbfa8';
     x.textAlign='center';
     x.font='900 128px "Noto Sans SC",sans-serif';
-    x.fillText('牛 牛 澡 堂',512,138);
+    x.fillText('牛 子 澡 堂',512,138);
     x.font='700 44px "Noto Sans SC",sans-serif';
     x.globalAlpha=0.85;
     x.fillText('高压冲洗 · 泡泡 SPA · 熟客优先',512,212);
@@ -3773,7 +3773,7 @@ log('<b>盲盒买牛（开发中）。</b>以后花金币开盲盒买牛，赌�
   function renderStory(){
     if(typeof GOALS==='undefined'||!$('storyDay')) return;
     var level=1+(state.loan<=0?1:0)+(state.goalIdx>=5?1:0);
-    $('storyDay').textContent='第 '+state.day+' 天 · 牛牛澡堂 Lv.'+level;
+    $('storyDay').textContent='第 '+state.day+' 天 · 牛子澡堂 Lv.'+level;
     $('storyLoan').textContent=state.loan>0?'贷款剩余 '+state.loan:'贷款已还清';
     var goal=GOALS[state.goalIdx];
     $('storyGoal').textContent=goal?('目标：'+goal.text+'（'+goal.prog()+'）'):'目标：澡堂已步入正轨，自由经营';
@@ -3878,7 +3878,7 @@ log('<b>盲盒买牛（开发中）。</b>以后花金币开盲盒买牛，赌�
     var g=GUESTS[0];
     state.order={guest:g,guestIdx:0,req:g.req,reward:g.reward};
     state.cowIsGuest=true; state.cowIndex=4; /* 老王的黄牛 */
-    log('<b>你接手了这家破牛牛澡堂，欠贷款 900。</b>老王牵着三天没洗的黄牛进来了——上手就洗，达标交牛结账，报酬三成自动还贷。');
+    log('<b>你接手了这家破牛子澡堂，欠贷款 900。</b>老王牵着三天没洗的黄牛进来了——上手就洗，达标交牛结账，报酬三成自动还贷。');
   }
 
  /* ================= Shop ================= */

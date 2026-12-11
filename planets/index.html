@@ -343,6 +343,16 @@ select option{color:#1a1e26}
 .sharebtns button{flex:1;min-width:150px}
 }
 @media (prefers-reduced-motion:reduce){.hero-cloud{animation:none}}
+
+/* 保存图片预览 */
+.save-mask{position:fixed;inset:0;z-index:60;background:rgba(6,10,16,.84);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
+.save-mask[hidden]{display:none}
+.save-card{width:min(420px,100%);max-height:92vh;overflow:auto;background:#101822;border:1px solid rgba(232,205,138,.35);border-radius:10px;padding:22px 22px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));text-align:center;box-shadow:0 36px 72px rgba(0,0,0,.55)}
+.save-card h3{margin:0;font-family:"Ma Shan Zheng",serif;font-weight:400;font-size:26px;letter-spacing:.3em;text-indent:.3em;color:var(--gold2)}
+.save-card img{display:block;width:100%;height:auto;border-radius:6px;margin-top:16px}
+.save-hint{color:var(--muted);font-size:14px;letter-spacing:.12em;margin:14px 0 0}
+.save-btns{display:flex;gap:12px;margin-top:18px}
+.save-btns button{flex:1;min-height:52px;font:inherit;font-size:16px;font-weight:600;letter-spacing:.3em;text-indent:.3em;border-radius:4px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -760,7 +770,7 @@ app.innerHTML=
 '<div class="chips" id="chips"><button type="button" data-v="0" class="on">报星名</button><button type="button" data-v="1">带判语</button><button type="button" data-v="2">寻拍档</button></div>'+
 '<div class="shareprev" id="shareprev"></div>'+
 '<div class="sharebtns"><button type="button" class="btn-share" id="share">分享给朋友</button>'+
-'<button type="button" class="btn-ghost" id="poster">保存海报</button>'+
+'<button type="button" class="btn-ghost" id="poster">保存图片</button>'+
 '<button type="button" class="btn-ghost" id="copy">复制文案</button></div>'+
 '<div class="toast" id="toast"></div></div>'+
 '<div class="againrow"><button type="button" class="backbtn" id="again">重新推演 · 换个生辰再测</button></div>'+
@@ -793,7 +803,7 @@ deepHTML+
 '<div class="sharebox slim"><p class="st">星命已定</p>'+
 '<p class="ss">你是 <b>'+P.name+' · '+mingge+'</b>，匹配度 <b>'+r.matchOf(r.main)+'%</b>，天命拍档 <b>'+P.partner+'</b>。把结果寄给朋友，看谁与你星命相配。</p>'+
 '<div class="sharebtns"><button type="button" class="btn-share" id="share2">分享给朋友</button>'+
-'<button type="button" class="btn-ghost" id="poster2">保存海报</button></div></div>'+
+'<button type="button" class="btn-ghost" id="poster2">保存图片</button></div></div>'+
 upsellHTML+
 '<p class="foot">七大行星测试 · 传统文化趣味解读，仅供娱乐</p>';
 window.scrollTo(0,0);
@@ -831,41 +841,96 @@ else fallback();
 }
 
 
+/* ===== 保存图片：简略版结果图 · 自动存 PNG ===== */
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+var lastSave=null;
+function deliverSave(){
+if(!lastSave)return;
+var coarse=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
+if(coarse&&lastSave.file&&navigator.share&&navigator.canShare){
+try{if(navigator.canShare({files:[lastSave.file]})){
+$("toast").textContent="在弹出的菜单里点「保存图片」，即可存入相册。";
+navigator.share({files:[lastSave.file],title:lastSave.title}).then(function(){},function(){});
+return;}}catch(e){}}
+var a=document.createElement("a");a.download=lastSave.name;a.href=lastSave.blobUrl;
+document.body.appendChild(a);a.click();a.remove();
+$("toast").textContent="图片已保存（PNG），也可以长按预览图保存。";
+}
+function showSaveSheet(url){
+var m=$("saveMask");
+if(!m){
+m=document.createElement("div");m.id="saveMask";m.className="save-mask";m.hidden=true;
+m.innerHTML='<div class="save-card" role="dialog" aria-modal="true" aria-label="保存图片">'+
+'<h3>保 存 图 片</h3><img id="saveImg" alt="七大行星测试结果图">'+
+'<p class="save-hint">长按图片可直接保存到相册</p>'+
+'<div class="save-btns"><button type="button" class="btn-share" id="saveGo">保存图片</button>'+
+'<button type="button" class="btn-ghost" id="saveClose">关闭</button></div></div>';
+document.body.appendChild(m);
+m.addEventListener("click",function(e){if(e.target===m)m.hidden=true});
+$("saveClose").onclick=function(){m.hidden=true};
+$("saveGo").onclick=function(){deliverSave()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")m.hidden=true});
+}
+$("saveImg").src=url;m.hidden=false;
+}
 function drawPoster(r,P,mingge){
 track("保存海报");
-function go(){
 var E=EXTRA[r.main],cols=E.cols;
 var c=document.createElement("canvas");c.width=1080;c.height=1440;
 var x=c.getContext("2d");
 var seed=987654;function R(){seed=(seed*9301+49297)%233280;return seed/233280}
+function fit(text,base,weight,fam,maxW){var s=base;x.font=weight+" "+s+"px "+fam;
+while(x.measureText(text).width>maxW&&s>26){s-=3;x.font=weight+" "+s+"px "+fam}return s}
+function wrap(text,maxW){var lines=[],line="";
+for(var i=0;i<text.length;i++){if(x.measureText(line+text[i]).width>maxW&&line){lines.push(line);line=text[i]}else line+=text[i]}
+if(line)lines.push(line);return lines}
+// 背景：夜空 + 远山
 var bg=x.createLinearGradient(0,0,0,1440);
-bg.addColorStop(0,"#0f1522");bg.addColorStop(.46,"#26374d");bg.addColorStop(.8,"#1a2436");bg.addColorStop(1,"#101623");
+bg.addColorStop(0,"#0d1420");bg.addColorStop(.45,"#1d2c3e");bg.addColorStop(.8,"#16222f");bg.addColorStop(1,"#0e151f");
 x.fillStyle=bg;x.fillRect(0,0,1080,1440);
-for(var i=0;i<190;i++){x.beginPath();x.arc(R()*1080,R()*1440,R()*1.9+.5,0,7);x.fillStyle="rgba(255,255,255,"+(R()*.75+.2)+")";x.fill()}
-// mountains
-function mtn(base,amp,alpha){x.beginPath();x.moveTo(0,1440);var pts=[[0,.66],[.09,.46],[.17,.66],[.27,.34],[.37,.62],[.47,.42],[.57,.68],[.66,.38],[.76,.64],[.86,.44],[.94,.66],[1,.52]];
-pts.forEach(function(p){x.lineTo(p[0]*1080,base-p[1]*amp)});x.lineTo(1080,1440);x.closePath();x.fillStyle="rgba(8,11,18,"+alpha+")";x.fill()}
-mtn(1440,300,.55);mtn(1460,210,.85);
-// gold double frame
-x.strokeStyle="rgba(232,205,138,.55)";x.lineWidth=2;x.strokeRect(38,38,1004,1364);
-x.strokeStyle="rgba(232,205,138,.22)";x.lineWidth=1;x.strokeRect(52,52,976,1336);
-x.textAlign="center";
-x.fillStyle="#e8cd8a";x.font="30px 'Noto Serif SC',serif";
-x.fillText(state.mode==="deep"?"七 大 行 星 测 试 · 观 星 长 卷":"七 大 行 星 测 试 · 星 轨 速 测",540,118);
-x.fillStyle="rgba(246,241,226,.78)";x.font="27px 'Noto Serif SC',serif";
-x.fillText("你 的 本 命 星 是",540,178);
-// planet
-var cx=540,cy=452,pr=r.main==="saturn"?168:r.main==="dwarf"?118:r.main==="halley"?92:212;
+for(var i=0;i<150;i++){x.beginPath();x.arc(R()*1080,R()*1200,R()*1.8+.5,0,7);x.fillStyle="rgba(255,255,255,"+(R()*.7+.18)+")";x.fill()}
+function mtn(base,amp,alpha){x.beginPath();x.moveTo(0,1440);
+[[0,.62],[.09,.42],[.18,.64],[.28,.32],[.38,.6],[.48,.4],[.58,.66],[.67,.36],[.77,.62],[.86,.42],[.94,.64],[1,.5]]
+.forEach(function(p){x.lineTo(p[0]*1080,base-p[1]*amp)});
+x.lineTo(1080,1440);x.closePath();x.fillStyle="rgba(8,11,18,"+alpha+")";x.fill()}
+mtn(1440,250,.34);mtn(1460,170,.55);
+// 先量判语行数，决定纵向留白
+x.font="56px 'Ma Shan Zheng','Noto Serif SC',serif";
+var vl=wrap(E.v,880),shift=vl.length===1?30:0;
+// 边框 + 顶栏
+x.strokeStyle="rgba(232,205,138,.5)";x.lineWidth=2;x.strokeRect(30,30,1020,1380);
+x.strokeStyle="rgba(232,205,138,.18)";x.lineWidth=1;x.strokeRect(42,42,996,1356);
+x.fillStyle="#e8cd8a";x.font="30px 'Noto Serif SC',serif";x.textAlign="left";
+x.fillText("七 大 行 星 测 试",64,100);
+x.textAlign="right";x.fillStyle="rgba(246,241,226,.72)";
+x.fillText(modeName().split("").join(" "),1016,100);
+x.strokeStyle="rgba(232,205,138,.35)";x.beginPath();x.moveTo(64,128);x.lineTo(1016,128);x.stroke();
+// 朱砂印
+x.fillStyle="#b3402f";x.fillRect(940,148,76,76);
+x.fillStyle="#fdf3e3";x.font="27px 'Ma Shan Zheng',serif";x.textAlign="center";
+x.fillText(r.isHidden?"隐藏":"本命",978,182);x.fillText(r.isHidden?"命格":"星印",978,214);
+// kicker + 隐藏命格牌
+x.fillStyle="rgba(246,241,226,.75)";x.font="27px 'Noto Serif SC',serif";
+x.fillText("你 的 本 命 星 是",540,204);
+if(r.isHidden){
+x.font="600 26px 'Noto Serif SC',serif";
+var hw=x.measureText("隐藏命格 · 万里挑一").width+58;
+rr(x,540-hw/2,226,hw,46,23);x.fillStyle="#b3402f";x.fill();
+x.fillStyle="#fdf3e3";x.fillText("隐藏命格 · 万里挑一",540,258);
+}
+// 本命星
+var cx=540,cy=(r.isHidden?556:532)+shift;
+var pr=r.main==="saturn"?178:r.main==="dwarf"?126:r.main==="halley"?100:222;
 var halo=x.createRadialGradient(cx,cy,pr*.4,cx,cy,pr*1.9);
 halo.addColorStop(0,cols[1]+"55");halo.addColorStop(1,"rgba(0,0,0,0)");
 x.fillStyle=halo;x.beginPath();x.arc(cx,cy,pr*1.9,0,7);x.fill();
-if(r.main==="sun"){x.save();x.translate(cx,cy);for(var k=0;k<16;k++){x.rotate(Math.PI/8);x.beginPath();x.moveTo(-16,-pr*.92);x.lineTo(0,-pr-(k%2?120:190));x.lineTo(16,-pr*.92);x.closePath();x.fillStyle="rgba(240,168,50,"+(k%2?.3:.5)+")";x.fill()}x.restore()}
+if(r.main==="sun"){x.save();x.translate(cx,cy);for(var k=0;k<16;k++){x.rotate(Math.PI/8);x.beginPath();x.moveTo(-16,-pr*.92);x.lineTo(0,-pr-(k%2?110:175));x.lineTo(16,-pr*.92);x.closePath();x.fillStyle="rgba(240,168,50,"+(k%2?.3:.5)+")";x.fill()}x.restore()}
 if(r.main==="halley"){
 x.beginPath();x.moveTo(cx-14,cy+16);x.quadraticCurveTo(cx+190,cy-120,cx+330,cy-330);x.quadraticCurveTo(cx+200,cy-60,cx+30,cy+44);x.closePath();x.fillStyle="rgba(168,216,234,.45)";x.fill();
 x.beginPath();x.moveTo(cx-6,cy+30);x.quadraticCurveTo(cx+210,cy-40,cx+345,cy-210);x.quadraticCurveTo(cx+210,cy+10,cx+38,cy+58);x.closePath();x.fillStyle="rgba(240,214,160,.4)";x.fill();
 }
 if(r.main==="dwarf"){x.strokeStyle="rgba(234,242,255,.5)";x.lineWidth=3;
-x.beginPath();x.moveTo(cx,cy-300);x.lineTo(cx,cy+300);x.moveTo(cx-300,cy);x.lineTo(cx+300,cy);x.stroke()}
+x.beginPath();x.moveTo(cx,cy-290);x.lineTo(cx,cy+290);x.moveTo(cx-290,cy);x.lineTo(cx+290,cy);x.stroke()}
 function ring(back){
 x.save();x.translate(cx,cy);x.rotate(r.main==="saturn"?-0.24:1.12);
 var rx=pr*1.95,ry=pr*.5;
@@ -881,8 +946,7 @@ var g=x.createRadialGradient(cx-pr*.38,cy-pr*.4,pr*.1,cx,cy,pr*1.15);
 g.addColorStop(0,cols[0]);g.addColorStop(.48,cols[1]);g.addColorStop(.85,cols[2]);g.addColorStop(1,cols[2]);
 x.beginPath();x.arc(cx,cy,pr,0,7);x.fillStyle=g;x.fill();
 x.save();x.beginPath();x.arc(cx,cy,pr,0,7);x.clip();
-var banded={venus:1,jupiter:1,saturn:1,neptune:1,uranus:1};
-if(banded[r.main]){
+if({venus:1,jupiter:1,saturn:1,neptune:1,uranus:1}[r.main]){
 var bandCols=r.main==="jupiter"?["rgba(169,116,74,.75)","rgba(242,228,196,.8)","rgba(192,138,88,.75)","rgba(236,217,180,.8)","rgba(156,108,66,.75)"]:
 r.main==="neptune"?["rgba(58,99,158,.7)","rgba(85,127,184,.65)","rgba(51,89,143,.7)","rgba(70,111,168,.65)"]:
 r.main==="uranus"?["rgba(159,208,210,.55)","rgba(196,233,231,.55)","rgba(147,200,204,.55)"]:
@@ -907,51 +971,67 @@ x.beginPath();x.ellipse(cx-pr*.38,cy-pr*.46,pr*.34,pr*.18,-0.42,0,7);x.fillStyle
 x.restore();
 x.beginPath();x.arc(cx,cy,pr,Math.PI*1.02,Math.PI*1.52);x.strokeStyle=cols[0];x.lineWidth=4;x.globalAlpha=.65;x.stroke();x.globalAlpha=1;
 if(r.main==="saturn"||r.main==="uranus")ring(false);
-// title + verdict
-function fit(text,base,weight,fam,maxW){var s=base;x.font=weight+" "+s+"px "+fam;
-while(x.measureText(text).width>maxW&&s>30){s-=4;x.font=weight+" "+s+"px "+fam}return s}
-x.fillStyle="#f6f1e2";
-fit(P.name+" · "+mingge,98,"900","'Noto Serif SC',serif",900);
-x.fillText(P.name+" · "+mingge,540,806);
-x.fillStyle="rgba(246,241,226,.82)";x.font="31px 'Noto Serif SC',serif";
-x.fillText(P.tag,540,858);
-function wrap(text,maxW){var lines=[],line="";
-for(var i=0;i<text.length;i++){if(x.measureText(line+text[i]).width>maxW&&line){lines.push(line);line=text[i]}else line+=text[i]}
-if(line)lines.push(line);return lines}
-var gold=x.createLinearGradient(0,880,0,1010);
+// 星名 · 命格
+var nameY=852+shift;
+x.textAlign="center";x.fillStyle="#f6f1e2";
+fit(P.name+" · "+mingge,102,"900","'Noto Serif SC',serif",920);
+x.fillText(P.name+" · "+mingge,540,nameY);
+x.fillStyle="rgba(246,241,226,.68)";x.font="27px 'Noto Serif SC',serif";
+x.fillText("雅称"+P.alias+"　·　五行"+P.elem+"　·　方位"+P.dir+"　·　主季"+P.season,540,nameY+48);
+// 判语
+var gold=x.createLinearGradient(0,nameY+80,0,nameY+220);
 gold.addColorStop(0,"#fdf0c8");gold.addColorStop(.55,"#e8cd8a");gold.addColorStop(1,"#c79c4e");
-x.fillStyle=gold;x.font="62px 'Ma Shan Zheng','Noto Serif SC',serif";
-var vl=wrap(E.v,880);
-vl.forEach(function(l,i){x.fillText(l,540,942+i*76)});
-var y=942+vl.length*76+6;
-x.strokeStyle="rgba(232,205,138,.45)";x.lineWidth=1;
-x.beginPath();x.moveTo(290,y);x.lineTo(790,y);x.stroke();
-x.fillStyle="rgba(246,241,226,.72)";x.font="25px 'Noto Serif SC',serif";
-x.fillText("匹 配 度",540,y+44);
-x.fillStyle="#e8cd8a";x.font="900 84px 'Noto Serif SC',serif";
-x.fillText(r.matchOf(r.main)+"%",540,y+118);
-x.fillStyle="#f6f1e2";x.font="34px 'Ma Shan Zheng','Noto Serif SC',serif";
-x.fillText(P.kw.slice(0,3).join("　·　")+"　|　天命拍档 "+P.partner,540,y+172);
-x.fillStyle="rgba(246,241,226,.85)";x.font="27px 'Noto Serif SC',serif";
-x.fillText("四柱 "+r.pil.year+" "+r.pil.month+" "+r.pil.day+(r.pil.hour?" "+r.pil.hour:"")+"　·　雅称"+P.alias+" · 五行"+P.elem+" · 方位"+P.dir,540,y+222);
-if(r.isHidden){x.fillStyle="#e07a5f";x.font="600 30px 'Noto Serif SC',serif";
-x.fillText("★ 隐藏命格 · 四种稀有命格之一 ★",540,210);}
+x.fillStyle=gold;x.font="56px 'Ma Shan Zheng','Noto Serif SC',serif";
+vl.forEach(function(l,i){x.fillText(l,540,nameY+114+i*64)});
+var y=nameY+114+(vl.length-1)*64;
+// 关键词三枚
+var kw=P.kw.slice(0,3);
+x.font="34px 'Ma Shan Zheng','Noto Serif SC',serif";
+var widths=kw.map(function(t){return x.measureText(t).width+68});
+var totalW=widths.reduce(function(s,w){return s+w},0)+36;
+var px=540-totalW/2,py=y+60;
+kw.forEach(function(t,i){
+rr(x,px,py-32,widths[i],64,32);
+x.strokeStyle="rgba(232,205,138,.65)";x.lineWidth=1.5;x.stroke();
+x.fillStyle="rgba(15,21,34,.35)";x.fill();
+x.fillStyle="#f6f1e2";x.fillText(t,px+widths[i]/2,py+12);
+px+=widths[i]+18;
+});
+// 三格：匹配度 / 天命拍档 / 生辰四柱
+var lineY=py+72;
 x.strokeStyle="rgba(232,205,138,.4)";x.lineWidth=1;
-x.beginPath();x.moveTo(300,1332);x.lineTo(620,1332);x.stroke();
-x.fillStyle="rgba(232,205,138,.9)";x.font="28px 'Noto Serif SC',serif";
-x.fillText("测 测 你 是 哪 颗 星",460,1382);
-
-// small vermilion seal
-x.fillStyle="#b3402f";x.fillRect(936,1246,86,86);
-x.fillStyle="#fdf3e3";x.font="30px 'Ma Shan Zheng',serif";
-if(r.isHidden){x.fillText("隐藏",979,1284);x.fillText("命格",979,1320)}
-else{x.fillText("本命",979,1284);x.fillText("星印",979,1320)}
-var a=document.createElement("a");
-a.download="七大行星测试-"+P.name+"-"+mingge+".png";
-a.href=c.toDataURL("image/png");a.click();
-$("toast").textContent="海报已生成，如未自动下载请截图保存本页。";
-}
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);else go();
+x.beginPath();x.moveTo(150,lineY);x.lineTo(930,lineY);x.stroke();
+x.strokeStyle="rgba(232,205,138,.18)";
+[405,675].forEach(function(vx){x.beginPath();x.moveTo(vx,lineY+30);x.lineTo(vx,lineY+134);x.stroke()});
+x.fillStyle="rgba(246,241,226,.66)";x.font="24px 'Noto Serif SC',serif";
+x.fillText("匹 配 度",270,lineY+52);
+x.fillText("天 命 拍 档",540,lineY+52);
+x.fillText("生 辰 四 柱",810,lineY+52);
+x.fillStyle="#e8cd8a";x.font="900 76px 'Noto Serif SC',serif";
+x.fillText(r.matchOf(r.main)+"%",270,lineY+128);
+x.fillStyle="#f6f1e2";x.font="56px 'Ma Shan Zheng','Noto Serif SC',serif";
+x.fillText(P.partner,540,lineY+122);
+var pilText=r.pil.year+" "+r.pil.month+" "+r.pil.day+(r.pil.hour?" "+r.pil.hour:"");
+fit(pilText,38,"600","'Noto Serif SC',serif",300);
+x.fillText(pilText,810,lineY+116);
+// 判词收尾 + 邀测
+x.fillStyle="rgba(246,241,226,.9)";
+fit("「"+P.motto+"」",33,"400","'Ma Shan Zheng','Noto Serif SC',serif",880);
+x.fillText("「"+P.motto+"」",540,1346);
+x.fillStyle="rgba(232,205,138,.85)";x.font="24px 'Noto Serif SC',serif";
+x.fillText("测 测 你 是 哪 颗 星",540,1392);
+// 出图：PNG 文件，自动保存
+var url=c.toDataURL("image/png");
+var bin=atob(url.split(",")[1]),bytes=new Uint8Array(bin.length);
+for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
+var blob=new Blob([bytes],{type:"image/png"});
+var name="七大行星测试-"+P.name+"-"+mingge+".png";
+var file=null;try{file=new File([blob],name,{type:"image/png"})}catch(e){}
+if(lastSave&&lastSave.blobUrl)URL.revokeObjectURL(lastSave.blobUrl);
+lastSave={file:file,name:name,blobUrl:URL.createObjectURL(blob),
+title:"七大行星测试 · "+P.name+" · "+mingge};
+showSaveSheet(url);
+deliverSave();
 }
 
 renderHome();

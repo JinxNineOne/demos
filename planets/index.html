@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>七大行星测试 · 星命推演</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="29c8801a-3066-4da1-9e39-4c0cd3689b93"></script>
+<style>
+:root{
+--ink:#1a1e26;--dai:#26374d;--dai2:#151d2b;--paper:#f4f0e4;--apricot:#e9dec6;
+--ochre:#a9743f;--gold:#c19a4b;--gold2:#e8cd8a;--verm:#b3402f;--muted:#71695a;
+--line:rgba(26,30,38,.16);--moon:#f6f1e2;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"Noto Serif SC","Songti SC","STSong",serif;color:var(--ink);min-height:100vh;
+background:
+radial-gradient(ellipse 70% 42% at 85% -5%,rgba(193,154,75,.14),transparent 60%),
+radial-gradient(ellipse 60% 40% at 0% 108%,rgba(38,55,77,.10),transparent 60%),
+repeating-linear-gradient(0deg,rgba(26,30,38,.016) 0 2px,transparent 2px 6px),
+var(--paper)}
+.wrap{max-width:960px;margin:0 auto;padding:26px 22px calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.toprow{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.34em;color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--line)}
+.toprow .sealdot{display:inline-block;width:9px;height:9px;background:var(--verm);margin-right:10px;vertical-align:1px}
+.kicker{text-align:center;letter-spacing:.55em;text-indent:.55em;color:var(--ochre);font-size:14px;margin:52px 0 10px}
+h1.title{text-align:center;font-weight:900;font-size:clamp(52px,12.5vw,92px);line-height:1.12;margin:0;letter-spacing:.04em}
+h1.title em{font-style:normal;color:var(--ochre)}
+.sub{text-align:center;color:var(--muted);font-size:16px;letter-spacing:.42em;text-indent:.42em;margin:18px 0 0}
+.hero{position:relative;overflow:hidden;border-radius:8px;margin:44px 0 0;color:var(--moon);
+background:
+radial-gradient(1.6px 1.6px at 9% 16%,#fffb,transparent),radial-gradient(1.2px 1.2px at 22% 38%,#fffa,transparent),
+radial-gradient(1.8px 1.8px at 78% 12%,#fffc,transparent),radial-gradient(1.2px 1.2px at 90% 34%,#fff9,transparent),
+radial-gradient(1.4px 1.4px at 64% 26%,#fff8,transparent),radial-gradient(1.1px 1.1px at 36% 12%,#fff7,transparent),
+radial-gradient(1.5px 1.5px at 94% 62%,#fff7,transparent),radial-gradient(1.1px 1.1px at 5% 58%,#fff6,transparent),
+radial-gradient(circle at 50% 46%,rgba(232,205,138,.20),transparent 46%),
+linear-gradient(180deg,#101623 0%,var(--dai) 52%,#1c2739 82%,#131a28 100%);
+box-shadow:0 30px 60px rgba(21,29,43,.35)}
+.hero:before{content:"";position:absolute;inset:12px;border:1px solid rgba(232,205,138,.38);border-radius:5px;pointer-events:none;z-index:4}
+.hero-planet{position:relative;width:min(360px,76vw);margin:34px auto 6px;z-index:2;animation:floaty 7s ease-in-out infinite;filter:drop-shadow(0 24px 44px rgba(0,0,0,.5))}
+.hero-planet svg{display:block;width:100%;height:auto}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.orb{position:absolute;left:50%;top:47%;border:1px solid rgba(232,205,138,.4);border-radius:50%;transform:translate(-50%,-50%) rotate(-17deg);z-index:1}
+.orb i{position:absolute;width:13px;height:13px;border-radius:50%;box-shadow:inset -3px -3px 5px rgba(0,0,0,.45),0 0 12px rgba(232,205,138,.5)}
+.orb1{width:min(560px,96%);height:190px}.orb1 i{right:6%;top:12%;background:radial-gradient(circle at 35% 35%,#f3d9a4,#b98a3e)}
+.orb2{width:min(700px,118%);height:250px;border-color:rgba(246,241,226,.22)}.orb2 i{left:4%;bottom:16%;background:radial-gradient(circle at 35% 35%,#bcd6e8,#3d6e8f)}
+.orb3{width:min(460px,84%);height:150px;border-style:dashed;border-color:rgba(232,205,138,.28)}.orb3 i{left:10%;top:6%;width:10px;height:10px;background:radial-gradient(circle at 35% 35%,#f0b28a,#b3402f)}
+.hero-mtn{position:absolute;left:0;right:0;bottom:0;height:104px;z-index:1;
+background:linear-gradient(180deg,rgba(13,18,28,.35),rgba(9,12,19,.94));
+clip-path:polygon(0 66%,8% 42%,16% 62%,26% 30%,36% 58%,46% 38%,56% 64%,65% 34%,75% 60%,85% 40%,93% 62%,100% 48%,100% 100%,0 100%)}
+.hero-cloud{position:absolute;left:-4%;right:-4%;bottom:58px;height:34px;z-index:2;filter:blur(4px);
+background:radial-gradient(ellipse at 20% 50%,rgba(246,241,226,.34),transparent 62%),radial-gradient(ellipse at 56% 50%,rgba(246,241,226,.26),transparent 60%),radial-gradient(ellipse at 86% 50%,rgba(246,241,226,.34),transparent 62%)}
+.hero-cap{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:0 30px 26px}
+.hero-cap .names{font-size:14px;letter-spacing:.3em;color:var(--gold2);line-height:2}
+.hero-cap .vert{writing-mode:vertical-rl;font-family:"Ma Shan Zheng",serif;font-size:24px;letter-spacing:.34em;color:var(--moon);opacity:.92}
+.intro{max-width:620px;margin:44px auto 0;text-align:center;font-size:17px;line-height:2.05;color:#3c372c}
+.intro b{color:var(--ochre)}
+.strip{display:flex;gap:6px;justify-content:center;margin:34px auto 0;max-width:760px}
+.mini{flex:1;min-width:0;text-align:center}
+.mini svg{display:block;width:100%;height:auto}
+.mini span{font-size:13px;letter-spacing:.14em;color:var(--muted);white-space:nowrap}
+.form{max-width:680px;margin:48px auto 0}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+label.f{display:block;font-size:13px;letter-spacing:.36em;color:var(--muted);margin:0 0 4px}
+input[type=date],select{width:100%;min-height:54px;font:inherit;font-size:18px;color:var(--ink);background:transparent;border:none;border-bottom:1.5px solid var(--ink);border-radius:0;padding:10px 2px}
+input[type=date]:focus,select:focus{outline:none;border-bottom-color:var(--gold)}
+.gender{display:flex;gap:26px;justify-content:center;margin-top:40px}
+.gender button{width:92px;height:92px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;font-family:"Ma Shan Zheng",serif;font-size:38px;color:var(--ink);cursor:pointer;transition:all .25s}
+.gender button.on{background:var(--ink);color:var(--gold2);box-shadow:0 0 0 5px var(--paper),0 0 0 6.5px var(--gold)}
+.bigbtn{display:block;width:min(420px,100%);min-height:62px;margin:44px auto 0;font:inherit;font-size:20px;font-weight:600;letter-spacing:.5em;text-indent:.5em;background:var(--ink);color:var(--moon);border:none;border-radius:4px;cursor:pointer;box-shadow:0 16px 34px rgba(26,30,38,.28);transition:background .25s,transform .15s}
+.bigbtn:hover{background:var(--dai)}
+.bigbtn:active{transform:translateY(1px)}
+.err{color:var(--verm);text-align:center;min-height:22px;font-size:15px;margin-top:14px}
+.note{text-align:center;color:var(--muted);font-size:13.5px;line-height:1.95;margin-top:20px}
+/* quiz */
+.qwrap{max-width:720px;margin:0 auto;padding-top:8px}
+.chapter{display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:14px;letter-spacing:.3em}
+.chapter .ch{font-family:"Ma Shan Zheng",serif;font-size:24px;letter-spacing:.22em;color:var(--ink)}
+.chapter .ch b{color:var(--ochre);font-weight:400}
+.stars{position:relative;display:flex;justify-content:space-between;margin:30px 4px 8px}
+.stars:before{content:"";position:absolute;left:6px;right:6px;top:50%;border-top:1px dashed rgba(26,30,38,.28)}
+.stars i{position:relative;width:11px;height:11px;border-radius:50%;background:var(--paper);border:1.5px solid rgba(26,30,38,.35);z-index:1}
+.stars i.done{background:var(--gold);border-color:var(--gold);box-shadow:0 0 10px rgba(193,154,75,.75)}
+.stars i.now{border-color:var(--verm);box-shadow:0 0 0 4px rgba(179,64,47,.16);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(179,64,47,.14)}50%{box-shadow:0 0 0 7px rgba(179,64,47,.05)}}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;letter-spacing:.16em;margin-top:14px}
+.qmeta b{color:var(--verm);font-weight:600}
+.banner{margin:34px 0 0;padding:16px 20px;background:var(--dai2);color:var(--moon);border-radius:6px;font-size:15.5px;letter-spacing:.12em;line-height:1.8}
+.banner b{color:var(--gold2);font-family:"Ma Shan Zheng",serif;font-size:21px;letter-spacing:.2em;font-weight:400}
+.qtext{font-size:clamp(27px,6vw,38px);font-weight:900;line-height:1.5;margin:44px 0 30px;text-wrap:balance}
+.opt{display:flex;gap:18px;align-items:center;width:100%;text-align:left;font:inherit;font-size:18.5px;line-height:1.55;color:var(--ink);background:transparent;border:none;border-bottom:1px solid var(--line);padding:20px 10px;cursor:pointer;min-height:68px;transition:background .2s,padding-left .2s}
+.opt:first-of-type{border-top:1px solid var(--line)}
+.opt:hover{background:rgba(233,222,198,.55);padding-left:18px}
+.opt .k{flex:none;width:40px;height:40px;border:1.5px solid var(--ochre);border-radius:50%;display:grid;place-items:center;font-family:"Ma Shan Zheng",serif;color:var(--ochre);font-size:19px;transition:all .2s}
+.opt.sel{background:var(--ink);color:var(--moon)}
+.opt.sel .k{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.feedback{min-height:34px;text-align:center;margin-top:26px;font-family:"Ma Shan Zheng",serif;font-size:23px;letter-spacing:.16em;color:var(--ochre);opacity:0;transform:translateY(6px);transition:all .3s}
+.feedback.show{opacity:1;transform:none}
+.feedback:before{content:"✦ ";color:var(--verm);font-size:16px;vertical-align:3px}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:14px}
+.backbtn{background:none;border:none;font:inherit;color:var(--muted);font-size:15px;padding:12px 2px;cursor:pointer;min-height:44px;letter-spacing:.14em}
+.tease{color:var(--muted);font-size:14.5px;letter-spacing:.1em;text-align:right}
+.tease b{color:var(--ink);font-weight:600}
+.qin{animation:qin .45s ease both}
+@keyframes qin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero-planet,.stars i.now,.qin,.poster-planet{animation:none}}
+/* calc */
+.calc{text-align:center;padding:90px 0 110px}
+.calc .disc{width:128px;height:128px;margin:0 auto 30px;border-radius:50%;border:1.5px solid var(--gold);position:relative;animation:spin 3.4s linear infinite}
+.calc .disc:before{content:"";position:absolute;inset:14px;border:1px dashed var(--ochre);border-radius:50%}
+.calc .disc i{position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f3d9a4,#a9743f);box-shadow:0 0 14px rgba(193,154,75,.8)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.calc p{font-family:"Ma Shan Zheng",serif;font-size:30px;letter-spacing:.26em;margin:0}
+/* result poster */
+.poster{position:relative;overflow:hidden;border-radius:10px;color:var(--moon);text-align:center;
+padding:40px 30px 44px;margin-top:6px;
+background:
+radial-gradient(1.6px 1.6px at 8% 12%,#fffb,transparent),radial-gradient(1.2px 1.2px at 20% 30%,#fffa,transparent),
+radial-gradient(1.8px 1.8px at 84% 10%,#fffc,transparent),radial-gradient(1.2px 1.2px at 92% 28%,#fff9,transparent),
+radial-gradient(1.4px 1.4px at 68% 20%,#fff8,transparent),radial-gradient(1.1px 1.1px at 34% 8%,#fff7,transparent),
+radial-gradient(1.5px 1.5px at 95% 55%,#fff6,transparent),radial-gradient(1.1px 1.1px at 4% 48%,#fff6,transparent),
+radial-gradient(circle at 50% 34%,color-mix(in srgb,var(--pc) 42%,transparent),transparent 52%),
+linear-gradient(180deg,#0f1522 0%,var(--dai) 46%,#1a2436 78%,#111826 100%);
+box-shadow:0 36px 72px rgba(21,29,43,.42)}
+.poster:before{content:"";position:absolute;inset:14px;border:1px solid rgba(232,205,138,.45);border-radius:7px;pointer-events:none;z-index:5}
+.poster:after{content:"";position:absolute;inset:20px;border:1px solid rgba(232,205,138,.18);border-radius:5px;pointer-events:none;z-index:5}
+.poster-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.4em;color:var(--gold2);padding:2px 8px 0}
+.hidtag{background:var(--verm);color:#fdf3e3;letter-spacing:.24em;text-indent:.12em;padding:5px 12px;font-size:13px;border-radius:2px;transform:rotate(-2deg)}
+.poster-kicker{position:relative;z-index:2;letter-spacing:.6em;text-indent:.6em;color:rgba(246,241,226,.75);font-size:15px;margin-top:30px}
+.poster-planet{position:relative;z-index:2;width:min(380px,82vw);margin:2px auto 0;animation:floaty 7s ease-in-out infinite;filter:drop-shadow(0 30px 50px rgba(0,0,0,.55))}
+.poster-planet svg{display:block;width:100%;height:auto}
+.poster-mtn{position:absolute;left:0;right:0;bottom:0;height:150px;z-index:1;background:linear-gradient(180deg,rgba(11,15,24,.25),rgba(8,11,18,.92));
+clip-path:polygon(0 70%,9% 46%,17% 66%,27% 34%,37% 62%,47% 42%,57% 68%,66% 38%,76% 64%,86% 44%,94% 66%,100% 52%,100% 100%,0 100%)}
+.poster-title{position:relative;z-index:2;font-weight:900;font-size:clamp(46px,11vw,76px);line-height:1.15;margin:6px 0 0;letter-spacing:.05em}
+.poster-title em{font-style:normal;background:linear-gradient(180deg,#f6e3ae,var(--gold2) 45%,var(--gold) 75%,#9a7434);-webkit-background-clip:text;background-clip:text;color:transparent}
+.poster-tag{position:relative;z-index:2;color:rgba(246,241,226,.82);font-size:16.5px;letter-spacing:.14em;margin:14px 0 0}
+.verdict{position:relative;z-index:2;font-family:"Ma Shan Zheng",serif;font-size:clamp(30px,7.4vw,46px);line-height:1.5;margin:26px auto 0;max-width:680px;text-wrap:balance;
+background:linear-gradient(180deg,#fdf0c8,var(--gold2) 55%,#c79c4e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.poster-kw{position:relative;z-index:2;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.poster-kw span{font-family:"Ma Shan Zheng",serif;font-size:22px;letter-spacing:.14em;padding:6px 22px 8px;border:1px solid rgba(232,205,138,.65);border-radius:999px;color:var(--moon);background:rgba(15,21,34,.35)}
+.poster-rule{position:relative;z-index:2;width:min(460px,80%);margin:34px auto 0;border-top:1px solid rgba(232,205,138,.4)}
+.poster-foot{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;gap:clamp(22px,7vw,64px);margin-top:24px;flex-wrap:wrap}
+.match{text-align:center}
+.match small{display:block;letter-spacing:.44em;text-indent:.44em;color:rgba(246,241,226,.7);font-size:13px}
+.match b{font-size:58px;font-weight:900;line-height:1.15;color:var(--gold2)}
+.pillars-mini{text-align:left;font-size:15px;line-height:2;color:rgba(246,241,226,.88);letter-spacing:.12em}
+.pillars-mini b{color:var(--moon);font-family:"Ma Shan Zheng",serif;font-size:20px;font-weight:400;letter-spacing:.18em}
+.poster-motto{position:relative;z-index:2;font-family:"Ma Shan Zheng",serif;font-size:clamp(20px,5vw,26px);letter-spacing:.1em;color:rgba(246,241,226,.92);margin:30px 10px 0;line-height:1.7}
+.actions{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;justify-content:center}
+.actions button{min-width:170px;min-height:56px;font:inherit;font-size:17px;font-weight:600;letter-spacing:.26em;text-indent:.26em;border-radius:4px;cursor:pointer}
+.btn-ink{background:var(--ink);color:var(--gold2);border:none;box-shadow:0 14px 30px rgba(26,30,38,.26)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.toast{text-align:center;color:var(--verm);min-height:24px;font-size:15px;margin-top:14px}
+/* detail sections */
+.sec{margin-top:64px}
+.sec h2{font-size:27px;font-weight:900;letter-spacing:.18em;margin:0 0 6px}
+.sec h2:before{content:"";display:inline-block;width:10px;height:10px;background:var(--verm);margin-right:14px;vertical-align:3px}
+.sec .secsub{color:var(--muted);font-size:14.5px;letter-spacing:.14em;margin:0 0 26px 24px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.dblock{border-top:1px solid var(--line);padding:22px 2px 26px;min-width:0}
+.dblock h3{margin:0 0 16px;font-size:14px;letter-spacing:.4em;color:var(--ochre);font-weight:600}
+.dblock p{font-size:16.5px;line-height:1.95;margin:0}
+.kv{display:flex;justify-content:space-between;gap:18px;padding:7px 0;border-bottom:1px dashed rgba(26,30,38,.12);font-size:16.5px}
+.kv:last-child{border-bottom:none}
+.kv span{color:var(--muted);letter-spacing:.2em;flex:none}
+.kv b{font-weight:600;text-align:right}
+.dotrow{display:flex;gap:12px;margin:6px 0 14px}
+.dot{width:38px;height:38px;border-radius:50%;border:1px solid rgba(26,30,38,.25);box-shadow:inset -6px -6px 10px rgba(0,0,0,.28)}
+.numlist{margin:0;padding:0;list-style:none;counter-reset:n}
+.numlist li{counter-increment:n;display:flex;gap:16px;align-items:baseline;padding:9px 0;border-bottom:1px dashed rgba(26,30,38,.12);font-size:16.5px;line-height:1.7}
+.numlist li:last-child{border-bottom:none}
+.numlist li:before{content:counter(n,cjk-ideographic);font-family:"Ma Shan Zheng",serif;color:var(--gold);font-size:20px;flex:none;width:26px;text-align:center}
+.bigwords{display:flex;flex-wrap:wrap;gap:8px 26px}
+.bigwords span{font-family:"Ma Shan Zheng",serif;font-size:32px;color:var(--ink)}
+.bigwords span:nth-child(2){color:var(--ochre)}
+.inner3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.inner3 .cell{border-top:2px solid var(--ink);padding-top:18px}
+.inner3 .no{font-family:"Ma Shan Zheng",serif;font-size:30px;color:var(--gold)}
+.inner3 p{font-size:17px;line-height:1.95;margin:10px 0 0}
+.bottom5{display:grid;grid-template-columns:repeat(5,1fr);gap:26px}
+.bottom5 .cell{border-top:1px solid var(--line);padding-top:16px;min-width:0}
+.bottom5 h3{margin:0 0 10px;font-size:14px;letter-spacing:.3em;color:var(--ochre);font-weight:600}
+.bottom5 p{font-size:15.5px;line-height:1.85;margin:0}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center}
+.pillars div{border:1px solid var(--line);border-radius:6px;padding:16px 2px 14px;background:rgba(255,252,244,.5)}
+.pillars small{display:block;color:var(--muted);letter-spacing:.34em;text-indent:.34em;font-size:12.5px;margin-bottom:6px}
+.pillars b{font-size:30px;font-family:"Ma Shan Zheng",serif;font-weight:400}
+.reltext{font-size:16.5px;line-height:2;margin:24px 0 0;color:#3c372c}
+.reltext b{color:var(--verm)}
+.mrow{display:flex;align-items:center;gap:14px;margin:14px 0;font-size:16px}
+.mrow .nm{flex:none;width:70px;letter-spacing:.1em}
+.mrow .tr{flex:1;height:7px;background:rgba(26,30,38,.12);border-radius:4px;overflow:hidden;min-width:0}
+.mrow .tr i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--dai),var(--gold))}
+.mrow .pc{flex:none;width:52px;text-align:right;font-weight:900;color:var(--ochre)}
+.partner{font-size:17px;margin-top:18px}
+.partner b{font-family:"Ma Shan Zheng",serif;font-size:26px;font-weight:400;color:var(--ochre)}
+.foot{text-align:center;color:var(--muted);font-size:13.5px;letter-spacing:.2em;margin-top:70px;line-height:2}
+@media(max-width:720px){
+.wrap{padding:20px 16px calc(48px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.kicker{margin-top:38px;letter-spacing:.34em;text-indent:.34em}
+.sub{letter-spacing:.2em;text-indent:.2em;font-size:15px}
+.hero-cap{padding:0 22px 22px}
+.hero-cap .names{font-size:12.5px;letter-spacing:.2em}
+.fgrid{grid-template-columns:1fr;gap:30px}
+.dgrid{grid-template-columns:1fr}
+.inner3{grid-template-columns:1fr;gap:26px}
+.bottom5{grid-template-columns:1fr 1fr}
+.bottom5 .cell:last-child{grid-column:span 2}
+.poster{padding:32px 18px 38px}
+.poster-top{letter-spacing:.26em;font-size:12px}
+.pillars-mini{text-align:center}
+.actions button{flex:1;min-width:140px}
+.opt{font-size:17.5px;padding:18px 6px}
+.chapter .ch{font-size:21px}
+}
+/* ===== 燕云十六声式统一视觉：宋式水墨江湖 · 全站一景 ===== */
+:root{--ink:#ede6d3;--paper:#101822;--muted:#a79c86;--line:rgba(232,205,138,.20);--ochre:#c99a5b;--dai:#2b3d55}
+html{background:#0b1119}
+body{color:var(--ink);background:
+radial-gradient(ellipse 90% 46% at 50% -8%,rgba(120,150,170,.20),transparent 62%),
+radial-gradient(ellipse 60% 34% at 88% 22%,rgba(193,154,75,.10),transparent 60%),
+linear-gradient(180deg,#0c131d 0%,#16222f 34%,#1b2836 62%,#0e151f 100%)}
+body:before{content:"";position:fixed;inset:auto 0 0 0;height:34vh;z-index:0;pointer-events:none;opacity:.55;
+background:linear-gradient(180deg,rgba(10,15,22,0),rgba(7,11,17,.92));
+clip-path:polygon(0 62%,7% 40%,15% 60%,24% 28%,34% 56%,44% 36%,54% 62%,63% 32%,73% 58%,82% 38%,91% 60%,100% 44%,100% 100%,0 100%)}
+body:after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+background:radial-gradient(1.3px 1.3px at 12% 18%,#fff9,transparent),radial-gradient(1px 1px at 84% 12%,#fff8,transparent),radial-gradient(1.2px 1.2px at 66% 30%,#fff6,transparent),radial-gradient(1px 1px at 28% 42%,#fff5,transparent),radial-gradient(1.1px 1.1px at 94% 48%,#fff5,transparent)}
+.wrap{position:relative;z-index:1}
+.toprow{border-bottom-color:var(--line)}
+/* 首页封面：整幅江湖山水，不再是贴上去的色块 */
+.hero{margin-top:22px;border-radius:6px;min-height:min(82vh,760px);display:flex;flex-direction:column;justify-content:flex-start;
+background:
+radial-gradient(1.6px 1.6px at 9% 14%,#fffb,transparent),radial-gradient(1.2px 1.2px at 24% 30%,#fffa,transparent),
+radial-gradient(1.8px 1.8px at 80% 10%,#fffc,transparent),radial-gradient(1.2px 1.2px at 91% 28%,#fff9,transparent),
+radial-gradient(1.4px 1.4px at 64% 20%,#fff8,transparent),radial-gradient(1.1px 1.1px at 38% 9%,#fff7,transparent),
+radial-gradient(circle at 50% 40%,rgba(232,205,138,.22),transparent 44%),
+linear-gradient(180deg,#0a111b 0%,#1d2c3e 38%,#2a3d50 58%,#182635 82%,#0d151f 100%);
+box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.hero:before{inset:14px;border-color:rgba(232,205,138,.34)}
+.hero .kicker{position:relative;z-index:3;margin:52px 0 6px;color:var(--gold2)}
+.hero h1.title{position:relative;z-index:3;font-family:"Ma Shan Zheng","Noto Serif SC",serif;font-weight:400;font-size:clamp(46px,12.5vw,118px);letter-spacing:.04em;white-space:nowrap;text-shadow:0 6px 34px rgba(0,0,0,.65)}
+.hero h1.title em{background:linear-gradient(180deg,#f6e3ae,var(--gold2) 50%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{position:relative;z-index:3;color:rgba(246,241,226,.82);margin-top:12px}
+.hero-rule{position:relative;z-index:3;width:min(340px,62%);margin:26px auto 0;display:flex;align-items:center;gap:14px;color:var(--gold2);font-size:13px;letter-spacing:.4em;text-indent:.4em}
+.hero-rule:before,.hero-rule:after{content:"";flex:1;border-top:1px solid rgba(232,205,138,.5)}
+.hero-planet{width:min(300px,68vw);margin:10px auto 0}
+.hero-mtn2{position:absolute;left:0;right:0;bottom:44px;height:150px;z-index:1;opacity:.5;
+background:linear-gradient(180deg,rgba(70,96,118,.0),rgba(38,56,74,.75));
+clip-path:polygon(0 74%,10% 44%,20% 68%,31% 34%,42% 64%,52% 40%,62% 70%,72% 36%,82% 64%,92% 46%,100% 66%,100% 100%,0 100%)}
+.hero-mtn{height:128px}
+.hero-cloud{bottom:96px;animation:mist 11s ease-in-out infinite alternate}
+@keyframes mist{from{transform:translateX(-2.5%)}to{transform:translateX(2.5%)}}
+.hero-side{position:absolute;top:120px;z-index:3;writing-mode:vertical-rl;font-family:"Ma Shan Zheng",serif;font-size:21px;letter-spacing:.42em;color:rgba(246,241,226,.78)}
+.hero-side.l{left:34px}.hero-side.r{right:34px}
+.hero-cap{margin-top:auto}
+.intro{color:rgba(237,230,211,.88)}
+.strip{padding:18px 10px 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mini span{color:var(--muted)}
+/* 入局表单：与封面同一材质 */
+.form{margin-top:40px;padding:38px 40px 34px;background:rgba(11,17,25,.58);border:1px solid rgba(232,205,138,.30);border-radius:6px;backdrop-filter:blur(8px);box-shadow:0 30px 60px rgba(0,0,0,.38)}
+.form:before{content:"入 局 推 演";display:block;text-align:center;font-family:"Ma Shan Zheng",serif;font-size:26px;letter-spacing:.5em;text-indent:.5em;color:var(--gold2);margin-bottom:30px}
+input[type=date],select{color:var(--ink);border-bottom-color:rgba(237,230,211,.55);color-scheme:dark}
+select option{color:#1a1e26}
+.gender button{border-color:rgba(237,230,211,.6);color:var(--ink)}
+.gender button.on{background:linear-gradient(180deg,#d8b96e,#a97e35);color:#191308;box-shadow:0 0 0 5px rgba(16,24,34,.9),0 0 0 6.5px var(--gold)}
+.bigbtn{background:linear-gradient(180deg,#c94f38,#9c3423);color:#fdf3e3;box-shadow:0 18px 38px rgba(156,52,35,.35)}
+.bigbtn:hover{background:linear-gradient(180deg,#d85c42,#a83a26)}
+/* 答题 / 详情：同景延续 */
+.chapter .ch{color:var(--ink)}
+.stars i{background:#16222f;border-color:rgba(237,230,211,.4)}
+.stars:before{border-top-color:rgba(237,230,211,.3)}
+.banner{background:rgba(11,17,25,.66);border:1px solid rgba(232,205,138,.28)}
+.opt{color:var(--ink)}
+.opt:hover{background:rgba(232,205,138,.08)}
+.opt.sel{background:linear-gradient(90deg,rgba(201,79,56,.9),rgba(156,52,35,.75));color:#fdf3e3}
+.opt.sel .k{background:var(--gold2);border-color:var(--gold2);color:#191308}
+.tease b{color:var(--gold2)}
+.qmeta b{color:#e07a5f}
+.sec h2{color:var(--ink)}
+.dblock p,.reltext{color:rgba(237,230,211,.9)}
+.kv{border-bottom-color:rgba(232,205,138,.14)}
+.numlist li{border-bottom-color:rgba(232,205,138,.14)}
+.inner3 .cell{border-top-color:var(--gold)}
+.pillars div{background:rgba(11,17,25,.55);border-color:rgba(232,205,138,.26)}
+.mrow .tr{background:rgba(237,230,211,.14)}
+.btn-ink{background:linear-gradient(180deg,#c94f38,#9c3423);color:#fdf3e3;box-shadow:0 14px 30px rgba(156,52,35,.32)}
+.btn-ghost{color:var(--ink);border-color:rgba(237,230,211,.55)}
+.toast{color:#e8a08a}
+/* 分享区：与全站同景，克制留白 */
+.sharebox{margin-top:42px;padding:38px 36px 32px;text-align:center;background:rgba(11,17,25,.48);border:1px solid rgba(232,205,138,.22);border-radius:6px}
+.sharebox .st{font-size:14px;letter-spacing:.55em;text-indent:.55em;color:var(--gold2);margin:0}
+.sharebox .st:before{content:"";display:inline-block;width:8px;height:8px;background:var(--verm);margin-right:16px;vertical-align:1px}
+.sharebox .ss{color:rgba(237,230,211,.9);font-size:17.5px;line-height:2.05;margin:20px auto 0;max-width:580px;text-wrap:balance}
+.sharebox .ss b{color:var(--gold2);font-weight:600}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.chips button{font:inherit;font-size:14.5px;letter-spacing:.24em;text-indent:.24em;padding:10px 16px;min-height:44px;border:none;border-bottom:1.5px solid transparent;background:transparent;color:var(--muted);cursor:pointer;transition:color .2s,border-color .2s}
+.chips button:hover{color:var(--ink)}
+.chips button.on{color:var(--gold2);border-bottom-color:var(--gold)}
+.shareprev{margin:6px auto 0;max-width:600px;padding:24px 10px;border-top:1px solid rgba(232,205,138,.18);border-bottom:1px solid rgba(232,205,138,.18);font-size:17px;line-height:2.05;color:rgba(246,241,226,.95);text-wrap:balance}
+.sharebtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.sharebtns button{min-width:168px;min-height:54px;font:inherit;font-size:16px;font-weight:600;letter-spacing:.3em;text-indent:.3em;border-radius:4px;cursor:pointer}
+.btn-share{background:linear-gradient(180deg,#cdb06e,#a37f3a);color:#1c1508;border:none}
+.sharebox.slim{padding:34px 36px 30px}
+.againrow{text-align:center;margin-top:26px}
+/* 卷式选择 */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.mode{font:inherit;color:var(--ink);background:rgba(11,17,25,.45);border:1px solid rgba(232,205,138,.26);border-radius:6px;padding:20px 12px 16px;cursor:pointer;text-align:center;transition:border-color .2s,background .2s;min-height:118px}
+.mode b{display:block;font-family:"Ma Shan Zheng",serif;font-weight:400;font-size:29px;letter-spacing:.16em;text-indent:.16em}
+.mode span{display:block;margin-top:8px;font-size:13.5px;letter-spacing:.22em;color:var(--gold2)}
+.mode small{display:block;margin-top:6px;font-size:13px;letter-spacing:.1em;color:var(--muted);line-height:1.7}
+.mode:hover{border-color:rgba(232,205,138,.55)}
+.mode.on{border-color:var(--gold);background:linear-gradient(180deg,rgba(232,205,138,.16),rgba(232,205,138,.05));box-shadow:0 0 0 1px var(--gold),0 14px 30px rgba(0,0,0,.35)}
+.mode.on b{color:var(--gold2)}
+.mode.on small{color:rgba(237,230,211,.85)}
+.stars.dense i{width:7px;height:7px;border-width:1px}
+.qtext.long{font-size:clamp(21px,5vw,28px);line-height:1.65;font-weight:600}
+.openinput{width:100%;font:inherit;font-size:20px;color:var(--ink);background:rgba(11,17,25,.5);border:1px solid rgba(232,205,138,.35);border-radius:6px;padding:18px 16px;text-align:center;letter-spacing:.08em}
+.openinput:focus{outline:none;border-color:var(--gold)}
+.openinput::placeholder{color:var(--muted);font-size:16px}
+.dimrow{display:flex;align-items:baseline;gap:14px;padding:13px 2px;border-bottom:1px dashed rgba(232,205,138,.16);flex-wrap:wrap}
+.dimrow:last-child{border-bottom:none}
+.dimrow .dn{flex:none;width:52px;font-family:"Ma Shan Zheng",serif;font-size:23px;color:var(--gold2)}
+.dimrow .dp{flex:none;font-weight:900;font-size:17px;letter-spacing:.08em}
+.dimrow .dl{flex:1;min-width:200px;color:rgba(237,230,211,.88);font-size:15.5px;line-height:1.8}
+.openword{text-align:center;font-family:"Ma Shan Zheng",serif;font-size:clamp(26px,6vw,36px);color:var(--gold2);line-height:1.6;margin:8px 0 4px;text-wrap:balance}
+@media(max-width:720px){
+.hero{min-height:min(86vh,700px)}
+.hero-side{display:none}
+.hero .kicker{margin-top:40px}
+.form{padding:30px 22px 28px}
+.sharebox{padding:28px 18px 24px}
+.sharebtns button{flex:1;min-width:150px}
+}
+@media (prefers-reduced-motion:reduce){.hero-cloud{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="toprow"><span><i class="sealdot"></i>星命推演</span><span>七曜 · 四柱 · 本心</span></div>
+<div id="app"></div>
+</div>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)}, app=$("app");
+function track(name,tries){tries=tries||0;try{if(window.umami&&typeof umami.track==="function"){umami.track(name);return}}catch(e){return}if(tries<20)setTimeout(function(){track(name,tries+1)},500)}
+var PLANETS={
+water:{name:"水星",alias:"辰星",elem:"水",dir:"正北",season:"冬",color:"#3d6e8f",grad:"radial-gradient(circle at 35% 32%,#c8d6dd,#7d97a8 45%,#46606f 80%)",tag:"聪慧机敏，像冬水一样清醒通透",kw:["聪慧","机敏","善辩","好奇","应变"],inner:["脑子转得比嘴快，话到嘴边已经想好三种说法","对一切新事物好奇，学东西像海绵吸水","表面随和，心里有一本清清楚楚的账"],act:"先理清逻辑，再出手",emo:"理性克制，不爱失控",safe:"信息差与判断力",env:"需要动脑、靠信息吃饭的地方",grow:"少一点想太多，多一点定下来",partner:"金星",lucky:"玄黑 · 深蓝",item:"一支好写的笔",motto:"你像辰星之水，灵动清醒，走到哪都带着答案。",bars:[["行动力",62],["情感力",55],["理性值",95],["魅力值",74]]},
+venus:{name:"金星",alias:"太白",elem:"金",dir:"正西",season:"秋",color:"#c9963c",grad:"radial-gradient(circle at 35% 32%,#f6e3b8,#e3bc72 45%,#b98a3e 80%)",tag:"明艳动人，像秋光一样讲究也讲分寸",kw:["明艳","审美","魅力","讲究","通透"],inner:["天生懂美，也懂人情世故的分寸","被喜欢是常态，但更在意被尊重","对生活品质有要求，不将就、不凑合"],act:"先看值不值得，再投入",emo:"外热内清，收放自如",safe:"被欣赏、被认真对待",env:"审美、社交、需要门面的场合",grow:"少一点在意眼光，多一点为自己",partner:"火星",lucky:"浅金 · 月白",item:"一面小镜子",motto:"你像太白之金，光华内敛，一出场自带分量。",bars:[["行动力",70],["情感力",82],["理性值",72],["魅力值",96]]},
+uranus:{name:"天王星",alias:"天王",elem:"木",dir:"东北",season:"春末",color:"#4f8a8c",grad:"radial-gradient(circle at 35% 32%,#d2ecec,#7fb5b5 45%,#3f6e72 82%)",tag:"独立不羁，像春雷一样不按常理出牌",kw:["独立","革新","叛逆","清醒","疏离感"],inner:["和谁都聊得来，但心里始终留一块自留地","最讨厌被定义，标签贴上来就想撕掉","想法超前半步，常常过段时间才被理解"],act:"先质疑规则，再另辟蹊径",emo:"冷静疏离，不爱黏人",safe:"独立空间与思想自由",env:"创新、科技、允许特立独行的地方",grow:"学会靠近，让在乎你的人走得进来",partner:"水星",lucky:"青碧 · 银灰",item:"一副降噪耳机",motto:"你像天王星，独立清醒，生来就不走寻常路。",bars:[["行动力",76],["情感力",52],["理性值",90],["魅力值",82]]},
+mars:{name:"火星",alias:"荧惑",elem:"火",dir:"正南",season:"夏",color:"#b03a2e",grad:"radial-gradient(circle at 35% 32%,#f0b28a,#d96b3f 45%,#9c3a24 80%)",tag:"热烈自由，像烈日一样一出场就有存在感",kw:["热烈","自由","行动力","感染力","直爽"],inner:["想到就想去试，拖延是对热爱的辜负","真诚来得快，情绪也来得快，但不记仇","最怕被束缚，也最怕人生没火花"],act:"先行动，再调整",emo:"直接外放，藏不住心事",safe:"自由度与被支持",env:"外联、传播、需要冲劲的舞台",grow:"学会耐性，让热情稳定持续",partner:"金星",lucky:"正红 · 橙金",item:"一双跑鞋",motto:"你像荧惑之火，热烈明亮，一生都想向远方奔去。",bars:[["行动力",97],["情感力",78],["理性值",52],["魅力值",90]]},
+jupiter:{name:"木星",alias:"岁星",elem:"木",dir:"正东",season:"春",color:"#5d7a3a",grad:"radial-gradient(circle at 35% 32%,#e8d9b0,#c2a05e 35%,#8a6b42 65%,#6b4f30 85%)",tag:"仁厚开阔，像春木一样生发有力",kw:["仁厚","开阔","乐观","贵人缘","格局"],inner:["天生带福气，走到哪都有人愿意帮一把","心气高但不傲，见过世面也容得下人","相信事情总会变好，这份乐观很感染人"],act:"先定方向，再带大家走",emo:"豁达大方，不爱计较",safe:"被信任、有成长空间",env:"能开疆拓土、需要格局的地方",grow:"少一点心软，多一点边界",partner:"水星",lucky:"松绿 · 暖金",item:"一本厚书",motto:"你像岁星之木，生发有力，天生不甘平庸。",bars:[["行动力",84],["情感力",76],["理性值",74],["魅力值",88]]},
+saturn:{name:"土星",alias:"镇星",elem:"土",dir:"西南",season:"长夏",color:"#a87f3d",grad:"radial-gradient(circle at 35% 32%,#ecdcb4,#cbb27e 45%,#96783f 80%)",ring:true,tag:"沉稳坚韧，像高山一样守得住也扛得起",kw:["沉稳","坚韧","自律","可靠","长情"],inner:["答应的事基本不会反悔，是朋友的定海神针","慢热谨慎，不轻易交心，交了就是一辈子","吃过的苦都变成了铠甲，也变成了底气"],act:"先观察，再稳步推进",emo:"不爱示弱，失望时会沉默",safe:"明确的秩序与长久关系",env:"讲规则、可长期投入的地方",grow:"学会柔软表达，放下过度防备",partner:"天王星",lucky:"土黄 · 赭棕",item:"一块手表",motto:"你像镇星之土，沉稳坚韧，越熬越有分量。",bars:[["行动力",66],["情感力",62],["理性值",86],["魅力值",70]]},
+neptune:{name:"海王星",alias:"沧海",elem:"水",dir:"西北",season:"冬末",color:"#3a5a8c",grad:"radial-gradient(circle at 35% 32%,#b8cdea,#5d82b8 45%,#2e4a75 82%)",tag:"梦幻敏感，像深海一样藏着整个宇宙",kw:["梦幻","敏感","共情","浪漫","灵气"],inner:["直觉准得吓人，常常先感觉到再想明白","心里有一片海，装着别人看不见的风景","容易被一首歌、一场雨打动，也容易内耗"],act:"先感受氛围，再做决定",emo:"细腻敏感，容易想太多",safe:"被理解、有独处空间",env:"艺术、创作、需要灵气的地方",grow:"把梦落地，少一点逃避",partner:"月球",lucky:"水蓝 · 雾青",item:"一副耳机",motto:"你像沧海之水，深邃温柔，灵气里自有方向。",bars:[["行动力",50],["情感力",96],["理性值",60],["魅力值",84]]},
+sun:{name:"太阳",alias:"日曜",elem:"火",dir:"正南",season:"盛夏",color:"#d98a2b",grad:"radial-gradient(circle at 38% 38%,#fbe08a,#f0a832 55%,#c96a1e 85%)",hidden:true,tag:"光芒万丈，你不是行星，你是恒星",kw:["领袖","耀眼","自信","热忱","天生C位"],inner:["走到哪都是中心，这不是抢的，是自带的","有照亮别人的能力，也有被注视的压力","认定目标就全力以赴，不留退路"],act:"带头冲，边冲边号召",emo:"热烈坦荡，喜怒都写在脸上",safe:"被认可、被需要",env:"舞台中央、团队核心",grow:"学会倾听，让光也照进角落",partner:"月球",lucky:"日光黄 · 正红",item:"一副墨镜",motto:"你本就是太阳，何必借谁的光。",bars:[["行动力",98],["情感力",85],["理性值",66],["魅力值",99]]},
+moon:{name:"月球",alias:"月魄",elem:"水",dir:"正北",season:"秋夜",color:"#8a94a6",grad:"radial-gradient(circle at 35% 32%,#f2f0e6,#cfd2d6 45%,#969da8 82%)",hidden:true,tag:"清辉温柔，像月色一样安静却照亮夜晚",kw:["温柔","细腻","共情","治愈","夜猫子"],inner:["白天是普通人，夜里情感丰富得像诗人","最懂别人的情绪，却常忘了照顾自己","表面柔和，内心其实有自己的边界"],act:"先感受，再温柔推进",emo:"细腻敏感，容易内耗",safe:"被理解、安静的角落",env:"需要细腻感受力的地方",grow:"减少讨好，把温柔变成力量",partner:"太阳",lucky:"月白 · 浅青",item:"一盏小夜灯",motto:"你像月魄清辉，柔而不弱，细腻里自有锋芒。",bars:[["行动力",48],["情感力",98],["理性值",64],["魅力值",86]]},
+dwarf:{name:"白矮星",alias:"残烬",elem:"金",dir:"西方",season:"深秋",color:"#7a7f8c",grad:"radial-gradient(circle at 38% 38%,#ffffff,#d8dce2 45%,#8b929e 85%)",hidden:true,tag:"密度惊人，看着不大，内里全是硬核",kw:["低调","硬核","专注","耐力","深藏不露"],inner:["话不多，但每一句都有分量","把一件事钻研到极致，是你的浪漫","经历过高温高压，如今只剩下精华"],act:"不动声色，一击即中",emo:"深沉内敛，谁也看不透",safe:"独处与掌控感",env:"研究、深耕、需要耐力的领域",grow:"偶尔发光，让人看见你的好",partner:"哈雷彗星",lucky:"银灰 · 珍珠白",item:"一枚戒指",motto:"你像白矮星，体积虽小，密度惊人。",bars:[["行动力",72],["情感力",58],["理性值",97],["魅力值",76]]},
+halley:{name:"哈雷彗星",alias:"长庚客",elem:"木",dir:"东方",season:"春分",color:"#4f8a7d",grad:"radial-gradient(circle at 35% 32%,#d9f0e6,#7db8a6 45%,#3f7264 82%)",hidden:true,tag:"七十六年一遇，你的人生从不按常理出牌",kw:["自由","神秘","浪漫","不羁","惊喜"],inner:["出现时惊艳全场，消失时谁也找不到","讨厌一成不变，轨迹永远是椭圆的","别人按部就班，你偏要绕远路看风景"],act:"随心而动，说走就走",emo:"来去如风，捉摸不定",safe:"自由与新鲜感",env:"任何能让你保持神秘感的地方",grow:"偶尔停留，让在乎你的人追得上",partner:"白矮星",lucky:"青碧 · 银白",item:"一张车票",motto:"你像哈雷彗星，难得一见，一见难忘。",bars:[["行动力",88],["情感力",70],["理性值",58],["魅力值",93]]}
+};
+var ORDER=["water","venus","mars","jupiter","saturn","uranus","neptune"];
+var QS=[
+["朋友聚会时，你通常是？",[["主持全局，把气氛带起来","mars","sun"],["安静观察，听大家聊","water"],["和谁都聊得来，但保持距离感","uranus"],["讲冷笑话，气氛组担当","jupiter"]]],
+["遇到难题，你的第一反应是？",[["先查资料，把逻辑理清","water"],["直接上手，边做边试错","mars"],["找人商量，集思广益","venus"],["先放一放，灵感会自己来","neptune","halley"]]],
+["你最受不了哪种状态？",[["被束缚，没有自由","uranus"],["计划被打乱，毫无秩序","saturn"],["被误解，没人懂你","neptune","moon"],["平庸无聊，毫无存在感","mars","sun"]]],
+["选一次旅行，你更想去？",[["热闹都市，精致打卡","venus"],["冷门小众地，越少人去越好","uranus"],["海边看星空，静静发呆","neptune"],["未知之地，探险开盲盒","jupiter","halley"]]],
+["朋友最常这样形容你？",[["靠谱稳重，有事找你","saturn"],["温柔治愈，像月亮一样安静","neptune","moon"],["聪明机灵，反应超快","water"],["光芒四射，走到哪亮到哪","mars","sun"]]],
+["你的花钱风格是？",[["投资自己，学新东西","water"],["买好看的东西犒劳自己","venus"],["存起来，以备不时之需","saturn","dwarf"],["体验派，说走就走","uranus"]]],
+["和亲近的人吵架时，你会？",[["就事论事，讲道理","water"],["情绪上头，先说为快","mars"],["冷处理，消失几天再说","neptune","dwarf"],["主动和好，先照顾对方感受","venus","moon"]]],
+["你理想中的生活是？",[["万众瞩目，发光发热","mars","sun"],["岁月静好，小院种花","neptune"],["云游四方，居无定所","jupiter","halley"],["深居简出，把一件事做到极致","saturn","dwarf"]]],
+["在团队里，你的角色更像？",[["军师谋士，出主意的人","water"],["门面担当，形象与社交","venus"],["定海神针，稳住局面","saturn"],["创意担当，点子源源不断","uranus"]]],
+["深夜 emo 时，你会？",[["写点东西，把情绪记下来","neptune","moon"],["找朋友倾诉，说出来就好","venus"],["睡一觉，明天又是新的一天","jupiter"],["独自消化，谁也不说","saturn","dwarf"]]],
+["你更相信哪句话？",[["命运掌握在自己手里","mars"],["缘分天注定，该来的会来","neptune","halley"],["积累终有回报，慢就是快","saturn"],["美好值得等待，也值得讲究","venus"]]],
+["选一句你的座右铭：",[["少年心气不可无","jupiter"],["上善若水，利万物而不争","water"],["我命由我不由天","uranus"],["生而闪耀，不必低调","venus"]]]
+];
+
+
+/* ===== 观星长卷：三十问 · 六维 ===== */
+var DIMS=[["行事","观行","你出手的方式"],["情绪","观情","你动情的样子"],["社交","观人","你在人群中的位置"],["独处","观己","你和自己相处的方式"],["压力","观压","你扛事的姿势"],["欲望","观欲","你心底真正想要的"]];
+var DCHAP=[["第一幕","观行","行事之间，见真章"],["第二幕","观情","情之所起，一往而深"],["第三幕","观人","人群之中，你的位置"],["第四幕","观己","独处时，你是谁"],["第五幕","观压","重压之下，见筋骨"],["第六幕","观欲","欲望深处，藏命格"]];
+function LIK(a,b,hid){return[["非常像我",a,hid||null,3],["比较像我",a,null,2],["说不清",null,null,1],["不太像我",b,null,2],["完全不像我",b,null,3]]}
+var DQS=[
+["周五下午，一个没人愿意接的烂摊子被推到你面前：时间紧、信息缺、还容易背锅。散会回到座位，你的第一件事是？",[["先拆解：列出已知、未知和最坏结果","water"],["直接动手，先做出个样子再说","mars","sun"],["找几个靠谱的人，分工一起扛","jupiter"],["先晾一晾，看看事情会不会自己变清楚","neptune"]],0,"难题当前，你先动哪一步"],
+["做决定时，你更信哪一个？",[["第一感觉，准得吓人","uranus","moon",3],["反复权衡，算清利弊","saturn",null,3]],0,"直觉，还是权衡"],
+["「先完成，再完美。」这句话像你吗？",LIK("mars","venus"),0,"完成，还是完美"],
+["计划被临时打乱的那个瞬间，你心里先冒出来的是？",[["烦，但马上开始重排日程","saturn"],["兴奋，变数里常藏着机会","uranus","halley"],["先看看别人慌不慌，再决定自己慌不慌","water"],["想找个安静角落，先缓一缓","neptune"]],0,"计划被打乱时"],
+["选一个你做事时的状态词：",[["雷厉风行","mars"],["滴水不漏","saturn","dwarf"],["左右逢源","venus"],["天马行空","uranus"]],0,"你的做事状态"],
+["深夜，你很在意的人突然语气冷淡，只回了一个「嗯」。你盯着屏幕，接下来更可能？",[["复盘聊天记录，找自己哪句说错了","water"],["直接问：你怎么了？","mars"],["假装没事，心里翻江倒海","neptune","moon"],["放下手机，该干嘛干嘛，冷就冷吧","uranus"]],1,"那个「嗯」之后"],
+["难过的时候，你更想要？",[["有人陪着，抱抱就好","venus","moon",3],["一个人待着，谁都别来","water","dwarf",3]],1,"难过时，你想要什么"],
+["「我的情绪，脸上根本藏不住。」",LIK("mars","saturn","sun"),1,"情绪藏得住吗"],
+["被当众夸奖时，你的第一反应是？",[["大方接受，甚至有点享受","venus","sun"],["嘴上谦虚，心里乐开花","jupiter"],["不自在，想赶紧把话题引开","neptune"],["记下来：这是我应得的，以后还要更多","jupiter"]],1,"被夸奖的瞬间"],
+["你的情绪，更像哪一种天气？",[["夏天的暴雨，来得猛去得快","mars"],["秋日的长风，自由散漫","uranus"],["冬夜的炉火，暖而安静","venus"],["深海的暗涌，表面无波","neptune"]],1,"你的情绪天气"],
+["到一个全是陌生人的饭局，你谁都不认识。落座十分钟后，你大概率在？",[["主动找话题，已经和邻座聊上了","jupiter"],["安静观察，先摸清每个人的路数","water"],["找到气场最合的那个人，深度聊","venus"],["盘算着什么时候能体面离场","uranus","halley"]],2,"陌生饭局十分钟"],
+["朋友，你更想要哪一种？",[["广结善缘，走到哪都有朋友","jupiter","halley",3],["三两知己，贵精不贵多","neptune",null,3]],2,"广结善缘，还是三两知己"],
+["「在人群里，我常常是那个照顾所有人感受的人。」",LIK("venus","uranus","moon"),2,"照顾全场的人"],
+["朋友半夜打来电话哭诉，你会？",[["先听完，不急着给建议","neptune"],["直接分析问题，给解决方案","water"],["二话不说：地址发我，我现在过去","mars","sun"],["陪她骂，骂完再一起想办法","jupiter"]],2,"半夜的哭诉电话"],
+["你在朋友中的人设，更像？",[["气氛担当","jupiter"],["军师谋士","water"],["深夜树洞","neptune"],["定海神针","saturn"]],2,"朋友眼中的你"],
+["难得有一整天完全属于你，没有任何安排。醒来后你最想怎么过？",[["睡到自然醒，慢悠悠做顿好吃的","venus"],["列个清单，把积压的事一件件清掉","saturn"],["说走就走，去个没去过的地方","uranus","halley"],["关掉手机，看书、发呆、写点东西","water"]],3,"完全属于你的一天"],
+["独处对你来说是？",[["充电，越独处越有劲","saturn","dwarf",3],["放电，太久没人说话会蔫","jupiter",null,3]],3,"独处是充电还是放电"],
+["「我脑子里常常上演一整个小剧场，别人根本看不出来。」",LIK("neptune","jupiter","moon"),3,"脑子里的小剧场"],
+["洗澡、散步这种放空时刻，你的思绪通常飘向？",[["复盘今天，哪句话能说得更好","water"],["幻想未来某个发光的自己","mars","sun"],["什么都不想，纯粹放空","uranus"],["想起一些旧人旧事，淡淡的","neptune"]],3,"放空时想什么"],
+["选一个你的精神角落：",[["书房一角，灯下有书","water"],["海边礁石，听潮起潮落","neptune"],["山顶大风，站得高看得远","uranus","halley"],["自家阳台，茶香花影","venus"]],3,"你的精神角落"],
+["连续忙了一周，身心都到极限了，又接到一个新任务。那一刻你会？",[["咬牙排优先级，一件件啃","saturn","dwarf"],["先发泄一下：哭、喊、运动，然后继续","mars"],["找人倾诉或求助，不硬扛","venus"],["表面接下，心里开始盘算退路","water"]],4,"极限时又来新任务"],
+["压力越大，你越？",[["越兴奋，状态越好","mars","sun",3],["越想躲进自己的壳里","water",null,3]],4,"压力下的你"],
+["「越是重要的事，我越能沉住气慢慢磨。」",LIK("saturn","uranus","dwarf"),4,"沉得住气吗"],
+["事情搞砸了，复盘时你对自己说的第一句话更像？",[["没事，经验加一，下次更好","jupiter"],["哪里错了？下次怎么避免","water"],["我怎么这么没用——然后默默爬起来","neptune"],["谁还没翻过车，继续冲","mars"]],4,"搞砸之后的第一句话"],
+["你的抗压方式是？",[["睡一觉就好","jupiter"],["运动出汗，冲掉烦恼","mars"],["吃点好的，犒劳自己","venus"],["谁都别理我，我自己消化","uranus"]],4,"你的抗压方式"],
+["如果十年后回头看，你最希望自己成为什么样的人？",[["站在舞台中央，被很多人看见","mars","sun"],["在一个领域做到极致，无可替代","saturn","dwarf"],["走过很多地方，见过很多种人生","jupiter","halley"],["把日子过得精致而从容","venus"]],5,"十年后的你"],
+["你更想要哪一种人生？",[["稳稳的幸福，细水长流","saturn",null,3],["轰轰烈烈，不留遗憾","mars",null,3]],5,"稳稳的，还是轰轰烈烈"],
+["「比起被所有人喜欢，我更想被少数人真正理解。」",LIK("neptune","venus","moon"),5,"被喜欢，还是被理解"],
+["深夜睡不着时，你脑子里反复想的，多半是？",[["怎么变强、往上走","jupiter"],["某个人、某段关系","neptune"],["一个还没实现的想法，越想越兴奋","uranus","halley"],["明天的安排，别出岔子","saturn"]],5,"睡不着时想什么"],
+["选一句你的人生信条：",[["人生得意须尽欢","jupiter"],["闷声发大财","water","dwarf"],["不自由，毋宁死","uranus"],["温柔地推翻这个世界","neptune","moon"]],5,"你的人生信条"]
+];
+var DEEP={
+water:{shadow:"想太多时，聪明会变成内耗——话在心里转了八圈，还没说出口。",rel:"你用理解代替表达，亲近的人常猜不透你到底在不在乎。",press:"越慌越要查资料，信息囤够了才敢动，有时囤过头。",desire:"你真正想要的不是赢，是「看透」：让局面在你眼里透明。"},
+venus:{shadow:"在意眼光时，精致会变成讨好，累的只有自己。",rel:"你懂分寸也懂浪漫，却很少把脆弱摊开给人看。",press:"先整理形象和环境，秩序感回来，心就稳了一半。",desire:"被认真欣赏、被郑重对待，是你心底的标配。"},
+mars:{shadow:"火气上来时先伤最亲的人，事后又最先感到后悔。",rel:"爱恨都热烈，你要的是并肩冲锋，不是温水煮青蛙。",press:"越压越燃，但燃太久会透支，记得留一口余烬。",desire:"你想要的不是安稳，是「活着的感觉」和远方。"},
+jupiter:{shadow:"心太软、摊子铺太大时，福气也会变成负担。",rel:"你习惯照顾全场，却很少开口说自己也需要被照顾。",press:"靠乐观硬扛，笑完之后独自消化。",desire:"格局与远方——你想看看更大的世界，也想被世界看见。"},
+saturn:{shadow:"过度防备时，铠甲会挡住想靠近你的人。",rel:"慢热长情，认定了就是一辈子，只是考验期很长。",press:"咬牙死扛是你的本能，学会求助是你的功课。",desire:"稳稳地赢：把日子过成一座拆不掉的城。"},
+uranus:{shadow:"疏离感太强时，自由会悄悄变成孤单。",rel:"你要灵魂共鸣，不要黏腻；懂你的人，距离再远也近。",press:"越被管越想逃，逃开之后反而能把事做好。",desire:"不被定义的人生——轨迹自己画，规则自己写。"},
+neptune:{shadow:"敏感过载时，别人一句话，你能想一整夜。",rel:"共情力拉满，常替别人难过，却忘了给自己留岸。",press:"先躲进梦里回血，醒来再慢慢面对。",desire:"被真正理解——有人能读懂你没说出口的那部分。"},
+sun:{shadow:"光太盛时，身边的人容易只看到光，看不到你累。",rel:"你习惯照亮别人，也渴望有人能接住你的低落。",press:"越是低谷越想证明自己，小心把休息当成失败。",desire:"站在中央发光，而且光是自己挣来的。"},
+moon:{shadow:"讨好型温柔，会让你把委屈攒成内伤。",rel:"你记得所有人的喜好，却很少说自己想要什么。",press:"白天撑住，夜里决堤——你的情绪需要一个出口。",desire:"安静地被爱，不用表演，不用懂事。"},
+dwarf:{shadow:"太能忍，忍到别人以为你什么都不需要。",rel:"话少但句句算数，你的在乎都在行动里。",press:"高压下反而更专注，你是越压越硬的那种人。",desire:"把一件事做到极致，低调地无可替代。"},
+halley:{shadow:"来去如风时，容易错过需要停留的人和事。",rel:"神秘感是你的魅力，偶尔的停留是你的诚意。",press:"换个地方、换条路线，你的电量就回来了。",desire:"人生不走直线——惊喜、远方和未完待续。"}
+};
+
+var STEMS="甲乙丙丁戊己庚辛壬癸",BRANCHES="子丑寅卯辰巳午未申酉戌亥";
+var STEM_ELEM=["木","木","火","火","土","土","金","金","水","水"];
+var HOURS=[["子时 23–1点",0],["丑时 1–3点",1],["寅时 3–5点",2],["卯时 5–7点",3],["辰时 7–9点",4],["巳时 9–11点",5],["午时 11–13点",6],["未时 13–15点",7],["申时 15–17点",8],["酉时 17–19点",9],["戌时 19–21点",10],["亥时 21–23点",11]];
+function pillars(y,m,d,hourBranch){
+var yy=(m<2||(m===2&&d<4))?y-1:y;
+var yStem=((yy-4)%10+10)%10,yBranch=((yy-4)%12+12)%12;
+var bounds=[[1,6,1],[2,4,2],[3,6,3],[4,5,4],[5,6,5],[6,6,6],[7,7,7],[8,8,8],[9,8,9],[10,8,10],[11,7,11],[12,7,0]];
+var mBranch=1;
+for(var i=0;i<bounds.length;i++){var b=bounds[i];if(m>b[0]||(m===b[0]&&d>=b[1]))mBranch=b[2];}
+var mStem=([2,4,6,8,0][yStem%5]+((mBranch-2+12)%12))%10;
+var diff=Math.round((Date.UTC(y,m-1,d)-Date.UTC(1949,9,1))/86400000);
+var idx=((diff%60)+60)%60,dStem=idx%10,dBranch=idx%12;
+var out={year:STEMS[yStem]+BRANCHES[yBranch],month:STEMS[mStem]+BRANCHES[mBranch],day:STEMS[dStem]+BRANCHES[dBranch],dayStem:dStem,hour:null};
+if(hourBranch!=null){out.hour=STEMS[([0,2,4,6,8][dStem%5]+hourBranch)%10]+BRANCHES[hourBranch];}
+return out;
+}
+var GEN={木:"火",火:"土",土:"金",金:"水",水:"木"};
+function elemRelation(dayElem,planetElem){
+if(dayElem===planetElem)return{t:"同气相求",bonus:2,txt:"你的日主五行与本命星同气，性格底色与星象高度一致，这颗星就是你本来的样子。"};
+if(GEN[dayElem]===planetElem)return{t:"你生本命星",bonus:1,txt:"你的日主五行生本命星之气，你天生愿意为热爱倾注能量，越付出越发光。"};
+if(GEN[planetElem]===dayElem)return{t:"本命星生你",bonus:2,txt:"本命星之气生日主，这颗星是你的贵人星，关键时刻总能给你托底的力量。"};
+if(GEN[GEN[dayElem]]===planetElem)return{t:"你克本命星",bonus:0,txt:"你的日主五行克本命星之气，你有驾驭这颗星能量的本事，强势中带分寸。"};
+return{t:"本命星克你",bonus:0,txt:"本命星之气克日主，这颗星既是你的课题也是你的磨刀石，越磨越亮。"};
+}
+
+var EXTRA={
+water:{v:"你最大的本事，是脑子永远比局面快一步。",daily:["先查清楚再开口","反应快，接话更快","好奇心停不下来","表面随和，心里有账"],img:"辰星、冬水、机锋、信息、清醒",cols:["#e6ddc8","#93a5b2","#42525e","#3d6e8f"]},
+venus:{v:"你一出场，场面就自动变得讲究起来。",daily:["审美在线，不将就","懂分寸，也懂人心","被喜欢是常态","对品质有自己的标准"],img:"太白、秋光、明镜、华服、晚霞",cols:["#fff6dc","#eebd63","#a96f24","#c9963c"]},
+mars:{v:"你的热情藏不住，走到哪，火就烧到哪。",daily:["想到就想去试","说话直接，不绕弯","热闹里最有活力","最怕被束缚"],img:"荧惑、烈日、奔马、远方、篝火",cols:["#f6c39a","#dd7a45","#9c3a24","#b03a2e"]},
+jupiter:{v:"你天生带福气，越是开阔，运气越找上门。",daily:["走到哪都有贵人","心气高，但不傲","相信事情会变好","愿意带大家一起走"],img:"岁星、春木、云海、远山、格局",cols:["#f0deb2","#c8a869","#7d5c36","#5d7a3a"]},
+saturn:{v:"你是那种越熬越值钱、越久越可靠的人。",daily:["答应的事不反悔","慢热，但交心就是一辈子","先观察，再推进","是朋友的定海神针"],img:"镇星、高山、星环、长城、年轮",cols:["#f7e8c2","#d9ba7c","#8f6c34","#a87f3d"]},
+uranus:{v:"你不是难相处，你只是拒绝被任何人定义。",daily:["和谁都聊得来","标签贴上来就想撕掉","想法超前半步","心里留一块自留地"],img:"天王、春雷、极光、孤岛、闪电",cols:["#dcf2f0","#8fc6c4","#3f6e72","#4f8a8c"]},
+neptune:{v:"你表面安静，心里却装着一整片海。",daily:["直觉准得吓人","容易被一首歌打动","先感受氛围再决定","需要独处回血"],img:"沧海、深海、雾气、梦境、鲸歌",cols:["#c3d9f2","#6490c4","#2e4a75","#3a5a8c"]},
+sun:{v:"你不是来合群的，你是来发光的。",daily:["走到哪都是中心","认定目标全力以赴","喜怒都写在脸上","天生能照亮别人"],img:"日曜、烈日、王冠、火焰、舞台",cols:["#fff3b0","#f5b53f","#c96a1e","#d98a2b"]},
+moon:{v:"你最动人的地方，是温柔里藏着锋芒。",daily:["白天普通，夜里是诗人","最懂别人的情绪","表面柔和，内心有界","安静却照亮夜晚"],img:"月魄、清辉、夜海、桂影、潮汐",cols:["#fbfaf2","#d5d9de","#8b95a3","#8a94a6"]},
+dwarf:{v:"你话不多，但密度惊人——全是硬核。",daily:["一句顶别人十句","把一件事钻研到极致","不动声色，一击即中","谁也看不透你"],img:"残烬、白矮、钻石、深井、余烬",cols:["#ffffff","#e3e8ef","#8b929e","#7a7f8c"]},
+halley:{v:"你的人生从不走直线，惊喜才是你的常态。",daily:["出现时惊艳全场","消失时谁也找不到","讨厌一成不变","偏要绕远路看风景"],img:"长庚客、彗尾、流星、车票、远行",cols:["#e2f4ea","#8fc6b2","#3f7264","#4f8a7d"]}
+};
+var __uid=0;
+function planetSVG(key){
+var P=PLANETS[key],E=EXTRA[key],u="g"+(++__uid),cols=E.cols;
+var seed=key.charCodeAt(0)*131+key.length*777;
+function R(){seed=(seed*9301+49297)%233280;return seed/233280}
+var cx=200,cy=200,r=key==="saturn"?84:key==="dwarf"?60:key==="halley"?44:112;
+function pt(rr){var a=R()*Math.PI*2,d=Math.sqrt(R())*rr;return[cx+Math.cos(a)*d,cy+Math.sin(a)*d*.96]}
+function craters(n,max){var s="";for(var i=0;i<n;i++){var p=pt(r*.88),cr=3+R()*max;s+='<circle cx="'+p[0].toFixed(0)+'" cy="'+p[1].toFixed(0)+'" r="'+cr.toFixed(1)+'" fill="rgba(30,22,16,.20)" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><circle cx="'+(p[0]-cr*.3).toFixed(0)+'" cy="'+(p[1]-cr*.3).toFixed(0)+'" r="'+(cr*.55).toFixed(1)+'" fill="rgba(255,255,255,.14)"/>'}return s}
+function blobs(n,fill,op,max){var s="";for(var i=0;i<n;i++){var p=pt(r*.8);s+='<ellipse cx="'+p[0].toFixed(0)+'" cy="'+p[1].toFixed(0)+'" rx="'+(14+R()*max).toFixed(0)+'" ry="'+(8+R()*max*.55).toFixed(0)+'" fill="'+fill+'" opacity="'+op+'" transform="rotate('+((R()*50-25)|0)+" "+p[0].toFixed(0)+" "+p[1].toFixed(0)+')"/>'}return s}
+function bands(list){var s="",y=cy-r;list.forEach(function(b){var h=b[1]*2*r/100,amp=3+R()*6;s+='<path d="M'+(cx-r-4)+" "+y.toFixed(0)+" Q "+cx+" "+(y+amp).toFixed(0)+" "+(cx+r+4)+" "+y.toFixed(0)+" L"+(cx+r+4)+" "+(y+h).toFixed(0)+" Q "+cx+" "+(y+h-amp).toFixed(0)+" "+(cx-r-4)+" "+(y+h).toFixed(0)+' Z" fill="'+b[0]+'" opacity="'+(b[2]==null?.85:b[2])+'"/>';y+=h});return s}
+function streaks(n,fill,op){var s="";for(var i=0;i<n;i++){var p=pt(r*.82),w=26+R()*56;s+='<ellipse cx="'+p[0].toFixed(0)+'" cy="'+p[1].toFixed(0)+'" rx="'+w.toFixed(0)+'" ry="'+(2.5+R()*4).toFixed(1)+'" fill="'+fill+'" opacity="'+op+'"/>'}return s}
+var stars="";for(var i=0;i<30;i++){stars+='<circle cx="'+(R()*400).toFixed(0)+'" cy="'+(R()*400).toFixed(0)+'" r="'+(R()*1.7+.5).toFixed(1)+'" fill="#fff" opacity="'+(R()*.75+.2).toFixed(2)+'"/>'}
+var behind="",feat="",front="";
+if(key==="sun"){
+for(var i=0;i<16;i++){var a=i/16*Math.PI*2,len=52+((i%2)?26:52),w=.10;
+behind+='<path d="M'+(cx+Math.cos(a-w)*r*.92).toFixed(0)+" "+(cy+Math.sin(a-w)*r*.92).toFixed(0)+" L"+(cx+Math.cos(a)*(r+len)).toFixed(0)+" "+(cy+Math.sin(a)*(r+len)).toFixed(0)+" L"+(cx+Math.cos(a+w)*r*.92).toFixed(0)+" "+(cy+Math.sin(a+w)*r*.92).toFixed(0)+' Z" fill="#f0a832" opacity="'+(i%2?.35:.55)+'"/>'}
+feat=blobs(12,"#e07b1e",.20,24)+blobs(10,"#ffd968",.22,18);
+}
+if(key==="dwarf"){
+behind='<circle cx="200" cy="200" r="118" fill="url(#'+u+'glow)"/><g stroke="#eaf2ff" stroke-linecap="round"><line x1="200" y1="34" x2="200" y2="366" stroke-width="3" opacity=".55"/><line x1="34" y1="200" x2="366" y2="200" stroke-width="3" opacity=".55"/><line x1="92" y1="92" x2="308" y2="308" stroke-width="2" opacity=".3"/><line x1="308" y1="92" x2="92" y2="308" stroke-width="2" opacity=".3"/></g>';
+front='<ellipse cx="200" cy="200" rx="128" ry="30" fill="none" stroke="rgba(220,232,245,.5)" stroke-width="2" transform="rotate(-16 200 200)"/>';
+feat=craters(7,7);
+}
+if(key==="halley"){
+behind='<path d="M188 212 Q300 120 392 18 Q330 150 214 228 Z" fill="rgba(168,216,234,.5)"/><path d="M196 224 Q320 168 396 96 Q316 196 222 240 Z" fill="rgba(240,214,160,.45)"/><path d="M182 204 Q290 96 372 8 Q300 132 206 220 Z" fill="rgba(255,255,255,.35)"/><circle cx="200" cy="200" r="86" fill="url(#'+u+'glow)"/>';
+feat=craters(9,8)+blobs(4,"#5d6e63",.4,16);
+}
+if(key==="saturn"||key==="uranus"){
+var rx=key==="saturn"?172:148,ry=key==="saturn"?46:34,rot=key==="saturn"?-14:64;
+var ringCols=key==="saturn"?["rgba(216,190,140,.95)","rgba(184,152,96,.9)","rgba(240,222,182,.95)","rgba(160,128,78,.85)"]:["rgba(200,238,236,.75)","rgba(150,205,205,.6)"];
+var ring="";ringCols.forEach(function(c,i){ring+='<ellipse cx="200" cy="200" rx="'+(rx-i*13)+'" ry="'+(ry-i*3.4)+'" fill="none" stroke="'+c+'" stroke-width="'+(key==="saturn"?10:4)+'"/>'});
+behind='<g transform="rotate('+rot+' 200 200)">'+ring+"</g>";
+var arc="";ringCols.forEach(function(c,i){var ax=rx-i*13,ay=ry-i*3.4;arc+='<path d="M'+(200-ax)+" 200 A"+ax+" "+ay+' 0 0 0 '+(200+ax)+' 200" fill="none" stroke="'+c+'" stroke-width="'+(key==="saturn"?10:4)+'"/>'});
+front='<g transform="rotate('+rot+' 200 200)">'+arc+"</g>";
+}
+switch(key){
+case "water":feat=blobs(7,"#5d6e78",.3,30)+craters(30,11);break;
+case "venus":feat=bands([["#f6dfae",16,.7],["#e8bc74",14,.65],["#f9ecc8",18,.7],["#dfa95e",14,.6],["#f3d69a",16,.65],["#e5b56e",22,.6]])+streaks(9,"#fff6dd",.5);break;
+case "mars":feat=blobs(6,"#7a3b22",.45,44)+blobs(4,"#e8a878",.4,30)+'<ellipse cx="200" cy="'+(cy-r+8)+'" rx="46" ry="17" fill="#f7f2e6" opacity=".92"/>'+streaks(6,"#f0c49a",.45)+craters(10,8);break;
+case "jupiter":feat=bands([["#cbb28a",11],["#e8d3ac",12],["#a9744a",10],["#f2e4c4",13],["#c08a58",11],["#ecd9b4",12],["#9c6c42",10],["#dfc294",21]])+'<ellipse cx="246" cy="240" rx="36" ry="19" fill="#c2543a"/><ellipse cx="246" cy="240" rx="24" ry="12" fill="#d96b4a"/><ellipse cx="246" cy="240" rx="12" ry="6" fill="#e88a62"/>'+streaks(8,"#fff4dc",.4);break;
+case "saturn":feat=bands([["#e6d2a2",16,.8],["#d9bf8a",16,.8],["#efe0ba",18,.8],["#cdb07c",16,.8],["#e2cc9c",34,.8]])+streaks(5,"#fff8e2",.35);break;
+case "uranus":feat=bands([["#bfe6e4",24,.5],["#9fd0d2",26,.45],["#c4e9e7",24,.5],["#93c8cc",26,.45]])+streaks(4,"#ffffff",.35);break;
+case "neptune":feat=bands([["#4a76b4",20,.7],["#3a639e",20,.7],["#557fb8",20,.65],["#33598f",20,.7],["#466fa8",20,.7]])+'<ellipse cx="168" cy="176" rx="34" ry="17" fill="#223f63" opacity=".85"/><ellipse cx="168" cy="176" rx="20" ry="10" fill="#2c4f7c"/>'+streaks(9,"#eaf4ff",.65);break;
+case "moon":feat=blobs(8,"#7e8896",.5,36)+craters(22,10);break;
+}
+var shade=(key==="sun"||key==="dwarf"||key==="halley")?"":'<circle cx="200" cy="200" r="'+r+'" fill="url(#'+u+'sh)"/>';
+return '<svg viewBox="0 0 400 400" role="img" aria-label="'+P.name+'">'
++'<defs><radialGradient id="'+u+'" cx="36%" cy="32%" r="78%"><stop offset="0%" stop-color="'+cols[0]+'"/><stop offset="45%" stop-color="'+cols[1]+'"/><stop offset="82%" stop-color="'+cols[2]+'"/><stop offset="100%" stop-color="'+cols[2]+'"/></radialGradient>'
++'<radialGradient id="'+u+'sh" cx="34%" cy="30%" r="80%"><stop offset="42%" stop-color="rgba(16,12,10,0)"/><stop offset="78%" stop-color="rgba(16,12,10,.42)"/><stop offset="100%" stop-color="rgba(10,8,10,.74)"/></radialGradient>'
++'<radialGradient id="'+u+'glow"><stop offset="0%" stop-color="'+cols[0]+'" stop-opacity=".85"/><stop offset="55%" stop-color="'+cols[1]+'" stop-opacity=".32"/><stop offset="100%" stop-color="'+cols[1]+'" stop-opacity="0"/></radialGradient>'
++'<clipPath id="'+u+'c"><circle cx="200" cy="200" r="'+r+'"/></clipPath>'
++'<filter id="'+u+'tex" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.011 0.017" numOctaves="4" seed="'+(key.length*7)+'"/><feColorMatrix type="saturate" values="0"/></filter>'
++'<filter id="'+u+'blur"><feGaussianBlur stdDeviation="7"/></filter></defs>'
++stars+behind
++'<circle cx="200" cy="200" r="'+(r*1.38)+'" fill="url(#'+u+'glow)" opacity=".85"/>'
++'<circle cx="200" cy="200" r="'+(r+13)+'" fill="none" stroke="'+cols[1]+'" stroke-width="11" opacity=".22" filter="url(#'+u+'blur)"/>'
++'<circle cx="200" cy="200" r="'+r+'" fill="url(#'+u+')"/>'
++'<g clip-path="url(#'+u+'c)">'+feat
++'<rect x="'+(200-r)+'" y="'+(200-r)+'" width="'+(2*r)+'" height="'+(2*r)+'" filter="url(#'+u+'tex)" opacity="'+(key==="sun"?.38:.22)+'"/>'
++shade
++'<ellipse cx="'+(200-r*.38)+'" cy="'+(200-r*.44)+'" rx="'+(r*.36)+'" ry="'+(r*.2)+'" fill="#fff" opacity=".34" transform="rotate(-24 '+(200-r*.38)+" "+(200-r*.44)+')" filter="url(#'+u+'blur)"/></g>'
++'<circle cx="200" cy="200" r="'+(r+2)+'" fill="none" stroke="'+cols[1]+'" stroke-width="2" opacity=".45"/>'
++'<path d="M200 '+(200-r)+' A'+r+' '+r+' 0 0 0 '+(200-r)+' 200" fill="none" stroke="'+cols[0]+'" stroke-width="3" opacity=".6" stroke-linecap="round"/>'
++front+"</svg>";
+}
+
+var state={gender:"",date:"",hour:"",answers:[],lock:false,result:null,mode:"quick",openWord:""};
+function curQS(){return state.mode==="deep"?DQS:QS}
+function modeName(){return state.mode==="deep"?"观星长卷":"星轨速测"}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+var OMEN={water:"辰星微明 · 心思在动",venus:"太白渐亮 · 气度自显",mars:"荧惑燃起 · 热意上涌",jupiter:"岁星临空 · 格局渐开",saturn:"镇星沉稳 · 根基在筑",uranus:"天王异动 · 不走寻常",neptune:"沧海起雾 · 直觉先行",sun:"日曜初升 · 光芒难掩",moon:"月魄清辉 · 柔中带锋",dwarf:"残烬凝光 · 深藏不露",halley:"长庚客至 · 惊喜将临"};
+var TEASE=["人群之中，你是什么样子","难题当前，你先动哪一步","什么状态最让你受不了","若去远行，你去哪里","朋友眼中的你","钱，花在哪里最值得","吵架时，你的样子","你想要的生活","团队里，你的位置","深夜的你","你信哪一句话","最后一问 · 你的座右铭"];
+var CHAP=[["第一幕","观心","心往哪里走"],["第二幕","观行","星象已成三分"],["第三幕","观命","本命星将显形"]];
+
+function renderHome(){
+var hourOpts='<option value="">不详 / 不填</option>'+HOURS.map(function(h){return '<option value="'+h[1]+'">'+h[0]+'</option>'}).join("");
+app.innerHTML=
+'<div class="hero"><div class="orb orb2"><i></i></div><div class="orb orb1"><i></i></div><div class="orb orb3"><i></i></div>'+
+'<div class="hero-side l">江湖夜雨十年灯</div><div class="hero-side r">星垂平野阔</div>'+
+'<p class="kicker">观 星 象 · 推 命 盘 · 知 本 心</p>'+
+'<h1 class="title">七大<em>行星</em>测试</h1>'+
+'<p class="sub">你 的 本 命 星 ， 藏 在 生 辰 里</p>'+
+'<div class="hero-rule">✦</div>'+
+'<div class="hero-planet">'+planetSVG("jupiter")+'</div>'+
+'<div class="hero-mtn2"></div><div class="hero-cloud"></div><div class="hero-mtn"></div>'+
+'<div class="hero-cap"><div class="names">辰星 · 太白 · 荧惑 · 岁星<br>镇星 · 天王 · 沧海</div><div class="vert">七曜同辉</div></div></div>'+
+'<p class="intro">古人以星象观天，今人以星象观心。<br>填下生辰，选一卷作答，推演你的<b>本命星</b>与<b>日主命格</b>——<br>另有太阳、月球、白矮星、哈雷彗星四种<b>隐藏命格</b>，静候有缘人。<br>测完可与朋友同测，看谁与你星命相配。</p>'+
+'<div class="strip">'+ORDER.map(function(k){return '<div class="mini">'+planetSVG(k)+'<span>'+PLANETS[k].name+'</span></div>'}).join("")+'</div>'+
+'<div class="form"><div class="fgrid">'+
+'<div><label class="f" for="bdate">生 日（公历）</label><input type="date" id="bdate" min="1920-01-01" max="2026-12-31" value="'+state.date+'"></div>'+
+'<div><label class="f" for="bhour">出 生 时 辰（可选，推演更准）</label><select id="bhour">'+hourOpts+'</select></div>'+
+'</div>'+
+'<label class="f" style="text-align:center;margin-top:42px">选 择 卷 式</label>'+
+'<div class="modes">'+
+'<button type="button" class="mode'+(state.mode==="quick"?" on":"")+'" id="mQuick"><b>星轨速测</b><span>十 二 问 · 约 一 分 钟</span><small>快测本命星与命格<br>适合随手一测、发给朋友</small></button>'+
+'<button type="button" class="mode'+(state.mode==="deep"?" on":"")+'" id="mDeep"><b>观星长卷</b><span>三 十 问 · 约 五 分 钟</span><small>六维深读，题目更细腻<br>适合认真认识自己一次</small></button>'+
+'</div>'+
+'<label class="f" style="text-align:center;margin-top:42px">性 别</label>'+
+'<div class="gender"><button type="button" id="gF" class="'+(state.gender==="女"?"on":"")+'" aria-label="女">女</button>'+
+'<button type="button" id="gM" class="'+(state.gender==="男"?"on":"")+'" aria-label="男">男</button></div>'+
+'<button class="bigbtn" id="start">'+(state.mode==="deep"?"展 开 长 卷":"开 始 速 测")+'</button>'+
+'<div class="err" id="err"></div>'+
+'<p class="note">生日仅用于推算天干地支，不会上传或保存。<br>本测试为传统文化趣味解读，不构成命理建议。</p></div>';
+if(state.hour!=="")$("bhour").value=state.hour;
+function keepForm(){$("bdate")&&(state.date=$("bdate").value);$("bhour")&&(state.hour=$("bhour").value)}
+$("mQuick").onclick=function(){track("选精简版");keepForm();state.mode="quick";renderHome()};
+$("mDeep").onclick=function(){track("选详细版");keepForm();state.mode="deep";renderHome()};
+$("gF").onclick=function(){state.gender="女";state.date=$("bdate").value;state.hour=$("bhour").value;renderHome()};
+$("gM").onclick=function(){state.gender="男";state.date=$("bdate").value;state.hour=$("bhour").value;renderHome()};
+$("start").onclick=function(){
+state.date=$("bdate").value;state.hour=$("bhour").value;
+if(!state.date){$("err").textContent="请先填写生日，方能推演命盘。";return}
+if(!state.gender){$("err").textContent="请选择性别，结果将以「丙火女 / 庚金男」式命格呈现。";return}
+state.answers=[];state.openWord="";renderQ(0);
+};
+window.scrollTo(0,0);
+}
+
+function renderQ(i){
+state.lock=false;
+var qs=curQS(),deep=state.mode==="deep",per=deep?5:4;
+var q=qs[i],ch=(deep?DCHAP:CHAP)[Math.floor(i/per)];
+var dots="";for(var d=0;d<qs.length;d++){dots+='<i class="'+(d<i?"done":d===i?"now":"")+'"></i>'}
+var nextLabel=i+1<qs.length?(deep?qs[i+1][3]:TEASE[i+1]):null;
+app.innerHTML='<div class="qwrap qin">'+
+'<div class="chapter"><span class="ch">'+ch[0]+' · <b>'+ch[1]+'</b></span><span>'+modeName()+' · 第 '+(i+1)+' / '+qs.length+' 问</span></div>'+
+'<div class="stars'+(deep?" dense":"")+'">'+dots+'</div>'+
+'<div class="qmeta"><span>星轨已行 '+Math.round(i/qs.length*100)+'%</span><span>'+(i===qs.length-1?(deep?'答完这一问，<b>卷末一问</b>':'答完这一问，<b>本命星揭晓</b>'):'还差 <b>'+(qs.length-i)+'</b> 问揭晓本命星')+'</span></div>'+
+(i%per===0?'<div class="banner"><b>'+ch[0]+' · '+ch[1]+'</b>　'+ch[2]+'</div>':"")+
+'<p class="qtext'+(q[0].length>40?" long":"")+'">'+esc(q[0])+'</p>'+
+q[1].map(function(o,j){return '<button type="button" class="opt" data-j="'+j+'"><span class="k">'+"甲乙丙丁戊"[j]+'</span><span>'+esc(o[0])+'</span></button>'}).join("")+
+'<div class="feedback" id="fb"></div>'+
+'<div class="qfoot">'+(i>0?'<button type="button" class="backbtn" id="back">← 上一问</button>':'<span></span>')+
+'<div class="tease">'+(nextLabel?'下一问 · <b>'+esc(nextLabel)+'</b>':(deep?'<b>长卷将成</b> · 只差这一答':'<b>命盘将成</b> · 只差这一答'))+'</div></div></div>';
+app.querySelectorAll(".opt").forEach(function(btn){
+btn.onclick=function(){
+if(state.lock)return;state.lock=true;
+btn.classList.add("sel");
+state.answers[i]=+btn.dataset.j;
+var o=q[1][+btn.dataset.j],fb=$("fb");
+fb.textContent=OMEN[o[2]||o[1]]||"雾里看花 · 亦是答案";
+fb.classList.add("show");
+setTimeout(function(){if(i+1<qs.length)renderQ(i+1);else if(deep)renderOpen();else renderCalc()},820);
+};
+});
+if(i>0)$("back").onclick=function(){if(!state.lock)renderQ(i-1)};
+window.scrollTo(0,0);
+}
+
+function renderOpen(){
+app.innerHTML='<div class="qwrap qin">'+
+'<div class="chapter"><span class="ch">卷末 · <b>留白</b></span><span>观星长卷 · 不计分</span></div>'+
+'<div class="banner"><b>卷末一问</b>　这一问没有选项，也没有对错</div>'+
+'<p class="qtext long">如果用一个词、一句话形容现在的自己，你会写什么？</p>'+
+'<input class="openinput" id="openword" maxlength="24" placeholder="写在这里，会出现在你的结果里" value="'+esc(state.openWord)+'">'+
+'<button class="bigbtn" id="openDone">写 好 了 · 揭 晓 本 命 星</button>'+
+'<div class="qfoot"><button type="button" class="backbtn" id="openBack">← 上一问</button>'+
+'<button type="button" class="backbtn" id="openSkip">跳过这一问 →</button></div></div>';
+$("openDone").onclick=function(){state.openWord=$("openword").value.trim();renderCalc()};
+$("openSkip").onclick=function(){state.openWord="";renderCalc()};
+$("openBack").onclick=function(){renderQ(curQS().length-1)};
+window.scrollTo(0,0);
+}
+
+function renderCalc(){
+app.innerHTML='<div class="calc"><div class="disc"><i></i></div><p>观星象 · 推命盘</p><p class="note">排四柱 · 定日主 · 寻本命星</p></div>';
+window.scrollTo(0,0);
+setTimeout(renderResult,1500);
+}
+
+function compute(){
+var qs=curQS(),score={},hidden={sun:0,moon:0,dwarf:0,halley:0},appear={sun:0,moon:0,dwarf:0,halley:0};
+var dimScore=DIMS.map(function(){return{}});
+ORDER.forEach(function(k){score[k]=0});
+qs.forEach(function(q){q[1].forEach(function(o){if(o[2])appear[o[2]]++})});
+var maxScore=2;
+qs.forEach(function(q,i){
+maxScore+=Math.max.apply(null,q[1].map(function(o){return o[3]||2}));
+var o=q[1][state.answers[i]];if(!o)return;
+var w=o[3]||2;
+if(o[1]){score[o[1]]+=w;if(q[2]!=null)dimScore[q[2]][o[1]]=(dimScore[q[2]][o[1]]||0)+w;}
+if(o[2])hidden[o[2]]++;
+});
+var p=state.date.split("-").map(Number);
+var pil=pillars(p[0],p[1],p[2],state.hour===""?null:+state.hour);
+var dayElem=STEM_ELEM[pil.dayStem];
+ORDER.forEach(function(k){score[k]+=elemRelation(dayElem,PLANETS[k].elem).bonus});
+var ranked=ORDER.slice().sort(function(a,b){return score[b]-score[a]});
+var hid=null,best=0;
+Object.keys(hidden).forEach(function(k){var need=Math.ceil(appear[k]*0.7);
+if(appear[k]&&hidden[k]>=need&&hidden[k]/appear[k]>best){best=hidden[k]/appear[k];hid=k}});
+var main=hid||ranked[0];
+function matchOf(k){if(hid&&k===hid)return Math.min(98,90+hidden[k]*2);
+return Math.min(98,64+Math.round(score[k]/maxScore*34));}
+var dims=dimScore.map(function(ds,di){
+var tot=0,top=null,topV=-1;
+Object.keys(ds).forEach(function(k){tot+=ds[k];if(ds[k]>topV){topV=ds[k];top=k}});
+return{dim:DIMS[di],planet:top,share:tot?Math.round(topV/tot*100):0};
+});
+return{pil:pil,dayElem:dayElem,main:main,ranked:ranked,matchOf:matchOf,isHidden:!!hid,dims:dims,total:qs.length};
+}
+
+function renderResult(){
+track("答完出结果");
+var r=compute();state.result=r;
+var P=PLANETS[r.main],E=EXTRA[r.main];
+var mingge=STEMS[r.pil.dayStem]+r.dayElem+state.gender;
+var rel=elemRelation(r.dayElem,P.elem);
+var top3=r.isHidden?[r.main].concat(r.ranked.slice(0,2)):r.ranked.slice(0,3);
+function mrow(name,val){return '<div class="mrow"><span class="nm">'+name+'</span><span class="tr"><i style="width:'+val+'%"></i></span><span class="pc">'+val+'%</span></div>'}
+var matchRows=top3.map(function(k){return mrow(PLANETS[k].name,r.matchOf(k))}).join("");
+var bars=P.bars.map(function(b){return '<div class="mrow"><span class="nm">'+b[0]+'</span><span class="tr"><i style="width:'+b[1]+'%"></i></span><span class="pc">'+b[1]+'</span></div>'}).join("");
+var dots=E.cols.concat([P.color]).map(function(c){return '<span class="dot" style="background:'+c+'"></span>'}).join("");
+function kv(k,v){return '<div class="kv"><span>'+k+'</span><b>'+v+'</b></div>'}
+var deepHTML="";
+if(state.mode==="deep"){
+var D=DEEP[r.main];
+function dimLine(d){var DP=PLANETS[d.planet];
+var tail=["出手方式是「"+DP.act+"」","情绪表达是「"+DP.emo+"」","带着「"+DP.kw[0]+"·"+DP.kw[1]+"」的气场",DP.inner[0],"安全感来自"+DP.safe,"成长的方向是「"+DP.grow+"」"][r.dims.indexOf(d)];
+return d.dim[2]+"，你最像"+DP.name+"——"+tail+"。";}
+deepHTML='<div class="sec"><h2>长卷深读</h2><p class="secsub">三十问之后，'+P.name+'的另一面</p>'+
+(state.openWord?'<p class="openword">「'+esc(state.openWord)+'」</p><p class="secsub" style="text-align:center;margin-left:0">——你为现在的自己，写下的注脚</p>':"")+
+'<div class="dgrid">'+
+'<div class="dblock"><h3>阴 影 面</h3><p>'+D.shadow+'</p></div>'+
+'<div class="dblock"><h3>关 系 里 的 你</h3><p>'+D.rel+'</p></div>'+
+'<div class="dblock"><h3>压 力 之 下</h3><p>'+D.press+'</p></div>'+
+'<div class="dblock"><h3>真 正 想 要 的</h3><p>'+D.desire+'</p></div>'+
+'</div></div>'+
+'<div class="sec"><h2>六维星图</h2><p class="secsub">行事 · 情绪 · 社交 · 独处 · 压力 · 欲望——每一维，你最像哪颗星</p>'+
+r.dims.map(function(d){return '<div class="dimrow"><span class="dn">'+d.dim[0]+'</span><span class="dp">'+PLANETS[d.planet].name+' '+d.share+'%</span><span class="dl">'+esc(dimLine(d))+'</span></div>'}).join("")+
+'</div>';
+}
+var upsellHTML=state.mode==="quick"?
+'<div class="sharebox slim"><p class="st">意 犹 未 尽</p>'+
+'<p class="ss">这是十二问的速测结果。想看得更深——<b>观星长卷</b>三十问，行事、情绪、社交、独处、压力、欲望六个维度，逐一为你展开。</p>'+
+'<div class="sharebtns"><button type="button" class="btn-share" id="goDeep">展开观星长卷 · 三十问</button></div></div>':"";
+app.innerHTML=
+'<div class="poster" style="--pc:'+P.color+'">'+
+'<div class="poster-top"><span>七大行星测试 · '+modeName()+'</span>'+(r.isHidden?'<span class="hidtag">隐藏命格 · 万里挑一</span>':'<span>星命推演</span>')+'</div>'+
+'<div class="poster-kicker">你 的 本 命 星 是</div>'+
+'<div class="poster-planet">'+planetSVG(r.main)+'</div>'+
+'<div class="poster-mtn"></div>'+
+'<h1 class="poster-title">'+P.name+' · <em>'+mingge+'</em></h1>'+
+'<p class="poster-tag">'+esc(P.tag)+'</p>'+
+'<div class="verdict">'+esc(E.v)+'</div>'+
+'<div class="poster-kw">'+P.kw.slice(0,3).map(function(k){return "<span>"+k+"</span>"}).join("")+'</div>'+
+'<div class="poster-rule"></div>'+
+'<div class="poster-foot">'+
+'<div class="match"><small>匹配度</small><b>'+r.matchOf(r.main)+'%</b></div>'+
+'<div class="pillars-mini">四柱　<b>'+r.pil.year+'　'+r.pil.month+'　'+r.pil.day+(r.pil.hour?'　'+r.pil.hour:'')+'</b><br>雅称 '+P.alias+' · 五行 '+P.elem+' · 方位 '+P.dir+' · 主季 '+P.season+'</div>'+
+'</div>'+
+'<p class="poster-motto">「'+esc(P.motto)+'」</p>'+
+'</div>'+
+'<div class="sharebox">'+
+'<p class="st">'+(r.isHidden?'隐藏命格 · 难得一见':'与朋友同测')+'</p>'+
+'<p class="ss">'+(r.isHidden?'你抽中的，是四种隐藏命格之一。':'')+'你的天命拍档是 <b>'+P.partner+'</b>。朋友若测出'+P.partner+'，便是与你星命相配的那颗；太阳、月球、白矮星、哈雷彗星四种隐藏命格，也藏在这'+r.total+'问里。</p>'+
+'<div class="chips" id="chips"><button type="button" data-v="0" class="on">报星名</button><button type="button" data-v="1">带判语</button><button type="button" data-v="2">寻拍档</button></div>'+
+'<div class="shareprev" id="shareprev"></div>'+
+'<div class="sharebtns"><button type="button" class="btn-share" id="share">分享给朋友</button>'+
+'<button type="button" class="btn-ghost" id="poster">保存海报</button>'+
+'<button type="button" class="btn-ghost" id="copy">复制文案</button></div>'+
+'<div class="toast" id="toast"></div></div>'+
+'<div class="againrow"><button type="button" class="backbtn" id="again">重新推演 · 换个生辰再测</button></div>'+
+'<div class="sec"><h2>星象图鉴</h2><p class="secsub">'+P.alias+' · '+P.name+' —— 你的星，长什么样</p>'+
+'<div class="dgrid">'+
+'<div class="dblock"><h3>星 象 属 性</h3>'+kv("雅称",P.alias)+kv("五行",P.elem)+kv("方位",P.dir)+kv("主季",P.season)+kv("幸运色",P.lucky)+kv("幸运物",P.item)+'</div>'+
+'<div class="dblock"><h3>元 素 意 象</h3><p>'+E.img+'</p><h3 style="margin-top:26px">色 彩 印 象</h3><div class="dotrow">'+dots+'</div><p>'+P.lucky+'</p></div>'+
+'<div class="dblock"><h3>日 常 行 为</h3><ol class="numlist">'+E.daily.map(function(t){return "<li>"+t+"</li>"}).join("")+'</ol></div>'+
+'<div class="dblock"><h3>性 格 关 键 词</h3><div class="bigwords">'+P.kw.map(function(k){return "<span>"+k+"</span>"}).join("")+'</div></div>'+
+'</div></div>'+
+'<div class="sec"><h2>'+(state.gender==="女"?"她":"他")+'的内心世界</h2><p class="secsub">表面之下，真正的你</p>'+
+'<div class="inner3">'+P.inner.map(function(t,i){return '<div class="cell"><div class="no">'+"一二三"[i]+'</div><p>'+esc(t)+'</p></div>'}).join("")+'</div></div>'+
+'<div class="sec"><h2>行事五格</h2><p class="secsub">你做事、动情、安身的方式</p>'+
+'<div class="bottom5">'+
+'<div class="cell"><h3>处 事 方 式</h3><p>'+P.act+'</p></div>'+
+'<div class="cell"><h3>情 绪 表 达</h3><p>'+P.emo+'</p></div>'+
+'<div class="cell"><h3>安 全 感</h3><p>'+P.safe+'</p></div>'+
+'<div class="cell"><h3>适 合 环 境</h3><p>'+P.env+'</p></div>'+
+'<div class="cell"><h3>成 长 方 式</h3><p>'+P.grow+'</p></div></div></div>'+
+deepHTML+
+'<div class="sec"><h2>命盘与匹配</h2><p class="secsub">生辰四柱，与星象的呼应</p>'+
+'<div class="pillars"><div><small>年柱</small><b>'+r.pil.year+'</b></div>'+
+'<div><small>月柱</small><b>'+r.pil.month+'</b></div>'+
+'<div><small>日柱</small><b>'+r.pil.day+'</b></div>'+
+'<div><small>时柱</small><b>'+(r.pil.hour||"—")+'</b></div></div>'+
+'<p class="reltext">日主为「'+STEMS[r.pil.dayStem]+r.dayElem+'」，故称 <b>'+mingge+'</b>。与本命星'+P.name+'（五行'+P.elem+'）为「<b>'+rel.t+'</b>」：'+rel.txt+'</p>'+
+'<div class="dgrid" style="margin-top:14px">'+
+'<div class="dblock"><h3>星 象 匹 配 度</h3>'+matchRows+'<p class="partner">最佳拍档　<b>'+P.partner+'</b></p></div>'+
+'<div class="dblock"><h3>性 格 刻 度</h3>'+bars+'</div></div></div>'+
+'<div class="sharebox slim"><p class="st">星命已定</p>'+
+'<p class="ss">你是 <b>'+P.name+' · '+mingge+'</b>，匹配度 <b>'+r.matchOf(r.main)+'%</b>，天命拍档 <b>'+P.partner+'</b>。把结果寄给朋友，看谁与你星命相配。</p>'+
+'<div class="sharebtns"><button type="button" class="btn-share" id="share2">分享给朋友</button>'+
+'<button type="button" class="btn-ghost" id="poster2">保存海报</button></div></div>'+
+upsellHTML+
+'<p class="foot">七大行星测试 · 传统文化趣味解读，仅供娱乐</p>';
+window.scrollTo(0,0);
+$("again").onclick=function(){state.answers=[];state.openWord="";renderHome()};
+if($("goDeep"))$("goDeep").onclick=function(){track("选详细版");state.mode="deep";state.answers=[];state.openWord="";renderQ(0)};
+var match=r.matchOf(r.main);
+var variants=[
+(r.isHidden?"刚测完，抽中了隐藏命格：":(state.mode==="deep"?"刚测完观星长卷三十问，我是":"刚测完，我是"))+P.name+" · "+mingge+"，匹配度 "+match+"%。你也测测，看你是哪颗星，匹配度有没有我高。",
+"「"+P.motto+"」这是我的本命星判语——"+P.name+" · "+mingge+"。你也测一下，看你的判语是哪一句。",
+"我的天命拍档是"+P.partner+"。测测你是哪颗星，说不定正好是它。"
+];
+var curV=0;
+function showV(){$("shareprev").textContent=variants[curV];
+$("chips").querySelectorAll("button").forEach(function(b){b.classList.toggle("on",+b.dataset.v===curV)});}
+showV();
+$("chips").querySelectorAll("button").forEach(function(b){b.onclick=function(){curV=+b.dataset.v;showV()}});
+$("copy").onclick=function(){
+copyText(variants[curV],function(ok){$("toast").textContent=ok?"已复制，粘贴即可发送。":"复制未成功，可长按文案手动复制。"});
+};
+$("share").onclick=function(){
+track("点分享");
+var txt=variants[curV];
+if(navigator.share){navigator.share({title:"七大行星测试 · 我的本命星是"+P.name,text:txt}).then(function(){$("toast").textContent="选一位朋友发送即可。"},function(){});}
+else copyText(txt,function(ok){$("toast").textContent=ok?"已复制，粘贴即可发送。":"复制未成功，可长按文案手动复制。"});
+};
+$("poster").onclick=function(){drawPoster(r,P,mingge)};
+$("share2").onclick=function(){$("share").click()};
+$("poster2").onclick=function(){drawPoster(r,P,mingge)};
+}
+
+function copyText(txt,cb){
+function fallback(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(ta);cb(ok);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){cb(true)},fallback);}
+else fallback();
+}
+
+
+function drawPoster(r,P,mingge){
+track("保存海报");
+function go(){
+var E=EXTRA[r.main],cols=E.cols;
+var c=document.createElement("canvas");c.width=1080;c.height=1440;
+var x=c.getContext("2d");
+var seed=987654;function R(){seed=(seed*9301+49297)%233280;return seed/233280}
+var bg=x.createLinearGradient(0,0,0,1440);
+bg.addColorStop(0,"#0f1522");bg.addColorStop(.46,"#26374d");bg.addColorStop(.8,"#1a2436");bg.addColorStop(1,"#101623");
+x.fillStyle=bg;x.fillRect(0,0,1080,1440);
+for(var i=0;i<190;i++){x.beginPath();x.arc(R()*1080,R()*1440,R()*1.9+.5,0,7);x.fillStyle="rgba(255,255,255,"+(R()*.75+.2)+")";x.fill()}
+// mountains
+function mtn(base,amp,alpha){x.beginPath();x.moveTo(0,1440);var pts=[[0,.66],[.09,.46],[.17,.66],[.27,.34],[.37,.62],[.47,.42],[.57,.68],[.66,.38],[.76,.64],[.86,.44],[.94,.66],[1,.52]];
+pts.forEach(function(p){x.lineTo(p[0]*1080,base-p[1]*amp)});x.lineTo(1080,1440);x.closePath();x.fillStyle="rgba(8,11,18,"+alpha+")";x.fill()}
+mtn(1440,300,.55);mtn(1460,210,.85);
+// gold double frame
+x.strokeStyle="rgba(232,205,138,.55)";x.lineWidth=2;x.strokeRect(38,38,1004,1364);
+x.strokeStyle="rgba(232,205,138,.22)";x.lineWidth=1;x.strokeRect(52,52,976,1336);
+x.textAlign="center";
+x.fillStyle="#e8cd8a";x.font="30px 'Noto Serif SC',serif";
+x.fillText(state.mode==="deep"?"七 大 行 星 测 试 · 观 星 长 卷":"七 大 行 星 测 试 · 星 轨 速 测",540,118);
+x.fillStyle="rgba(246,241,226,.78)";x.font="27px 'Noto Serif SC',serif";
+x.fillText("你 的 本 命 星 是",540,178);
+// planet
+var cx=540,cy=452,pr=r.main==="saturn"?168:r.main==="dwarf"?118:r.main==="halley"?92:212;
+var halo=x.createRadialGradient(cx,cy,pr*.4,cx,cy,pr*1.9);
+halo.addColorStop(0,cols[1]+"55");halo.addColorStop(1,"rgba(0,0,0,0)");
+x.fillStyle=halo;x.beginPath();x.arc(cx,cy,pr*1.9,0,7);x.fill();
+if(r.main==="sun"){x.save();x.translate(cx,cy);for(var k=0;k<16;k++){x.rotate(Math.PI/8);x.beginPath();x.moveTo(-16,-pr*.92);x.lineTo(0,-pr-(k%2?120:190));x.lineTo(16,-pr*.92);x.closePath();x.fillStyle="rgba(240,168,50,"+(k%2?.3:.5)+")";x.fill()}x.restore()}
+if(r.main==="halley"){
+x.beginPath();x.moveTo(cx-14,cy+16);x.quadraticCurveTo(cx+190,cy-120,cx+330,cy-330);x.quadraticCurveTo(cx+200,cy-60,cx+30,cy+44);x.closePath();x.fillStyle="rgba(168,216,234,.45)";x.fill();
+x.beginPath();x.moveTo(cx-6,cy+30);x.quadraticCurveTo(cx+210,cy-40,cx+345,cy-210);x.quadraticCurveTo(cx+210,cy+10,cx+38,cy+58);x.closePath();x.fillStyle="rgba(240,214,160,.4)";x.fill();
+}
+if(r.main==="dwarf"){x.strokeStyle="rgba(234,242,255,.5)";x.lineWidth=3;
+x.beginPath();x.moveTo(cx,cy-300);x.lineTo(cx,cy+300);x.moveTo(cx-300,cy);x.lineTo(cx+300,cy);x.stroke()}
+function ring(back){
+x.save();x.translate(cx,cy);x.rotate(r.main==="saturn"?-0.24:1.12);
+var rx=pr*1.95,ry=pr*.5;
+[["rgba(216,190,140,.95)",22],["rgba(184,152,96,.9)",18],["rgba(240,222,182,.95)",16]].forEach(function(rc,j){
+x.beginPath();
+if(back)x.ellipse(0,0,rx-j*26,ry-j*7,0,Math.PI,Math.PI*2);
+else x.ellipse(0,0,rx-j*26,ry-j*7,0,0,Math.PI);
+x.strokeStyle=r.main==="uranus"?"rgba(200,238,236,.7)":rc[0];x.lineWidth=r.main==="uranus"?7:rc[1];x.stroke()});
+x.restore();
+}
+if(r.main==="saturn"||r.main==="uranus")ring(true);
+var g=x.createRadialGradient(cx-pr*.38,cy-pr*.4,pr*.1,cx,cy,pr*1.15);
+g.addColorStop(0,cols[0]);g.addColorStop(.48,cols[1]);g.addColorStop(.85,cols[2]);g.addColorStop(1,cols[2]);
+x.beginPath();x.arc(cx,cy,pr,0,7);x.fillStyle=g;x.fill();
+x.save();x.beginPath();x.arc(cx,cy,pr,0,7);x.clip();
+var banded={venus:1,jupiter:1,saturn:1,neptune:1,uranus:1};
+if(banded[r.main]){
+var bandCols=r.main==="jupiter"?["rgba(169,116,74,.75)","rgba(242,228,196,.8)","rgba(192,138,88,.75)","rgba(236,217,180,.8)","rgba(156,108,66,.75)"]:
+r.main==="neptune"?["rgba(58,99,158,.7)","rgba(85,127,184,.65)","rgba(51,89,143,.7)","rgba(70,111,168,.65)"]:
+r.main==="uranus"?["rgba(159,208,210,.55)","rgba(196,233,231,.55)","rgba(147,200,204,.55)"]:
+["rgba(255,246,220,.5)","rgba(223,169,94,.55)","rgba(249,236,200,.5)","rgba(229,181,110,.5)"];
+var yy=cy-pr,bh=2*pr/(bandCols.length+2);
+for(var b=0;b<bandCols.length+2;b++){x.fillStyle=bandCols[b%bandCols.length];
+x.beginPath();x.ellipse(cx,yy+bh/2,pr*1.05,bh*.62,0,0,7);x.fill();yy+=bh}
+if(r.main==="jupiter"){x.beginPath();x.ellipse(cx+pr*.42,cy+pr*.36,pr*.34,pr*.18,0,0,7);x.fillStyle="#c2543a";x.fill();
+x.beginPath();x.ellipse(cx+pr*.42,cy+pr*.36,pr*.2,pr*.1,0,0,7);x.fillStyle="#e88a62";x.fill()}
+if(r.main==="neptune"){x.beginPath();x.ellipse(cx-pr*.3,cy-pr*.22,pr*.32,pr*.16,0,0,7);x.fillStyle="rgba(34,63,99,.9)";x.fill()}
+}
+if({water:1,moon:1,dwarf:1,halley:1,mars:1}[r.main]){
+for(var n=0;n<26;n++){var a=R()*7,d=Math.sqrt(R())*pr*.86,cr=4+R()*pr*.09;
+x.beginPath();x.arc(cx+Math.cos(a)*d,cy+Math.sin(a)*d,cr,0,7);
+x.fillStyle="rgba(30,22,16,.22)";x.fill();x.strokeStyle="rgba(255,255,255,.3)";x.lineWidth=1.5;x.stroke()}
+if(r.main==="mars"){x.beginPath();x.ellipse(cx,cy-pr+16,pr*.42,pr*.15,0,0,7);x.fillStyle="rgba(247,242,230,.92)";x.fill()}
+}
+var sh=x.createRadialGradient(cx-pr*.4,cy-pr*.42,pr*.3,cx,cy,pr*1.25);
+sh.addColorStop(.45,"rgba(10,8,10,0)");sh.addColorStop(.82,"rgba(10,8,10,.45)");sh.addColorStop(1,"rgba(8,6,10,.78)");
+x.fillStyle=sh;x.fillRect(cx-pr,cy-pr,2*pr,2*pr);
+x.beginPath();x.ellipse(cx-pr*.38,cy-pr*.46,pr*.34,pr*.18,-0.42,0,7);x.fillStyle="rgba(255,255,255,.22)";x.fill();
+x.restore();
+x.beginPath();x.arc(cx,cy,pr,Math.PI*1.02,Math.PI*1.52);x.strokeStyle=cols[0];x.lineWidth=4;x.globalAlpha=.65;x.stroke();x.globalAlpha=1;
+if(r.main==="saturn"||r.main==="uranus")ring(false);
+// title + verdict
+function fit(text,base,weight,fam,maxW){var s=base;x.font=weight+" "+s+"px "+fam;
+while(x.measureText(text).width>maxW&&s>30){s-=4;x.font=weight+" "+s+"px "+fam}return s}
+x.fillStyle="#f6f1e2";
+fit(P.name+" · "+mingge,98,"900","'Noto Serif SC',serif",900);
+x.fillText(P.name+" · "+mingge,540,806);
+x.fillStyle="rgba(246,241,226,.82)";x.font="31px 'Noto Serif SC',serif";
+x.fillText(P.tag,540,858);
+function wrap(text,maxW){var lines=[],line="";
+for(var i=0;i<text.length;i++){if(x.measureText(line+text[i]).width>maxW&&line){lines.push(line);line=text[i]}else line+=text[i]}
+if(line)lines.push(line);return lines}
+var gold=x.createLinearGradient(0,880,0,1010);
+gold.addColorStop(0,"#fdf0c8");gold.addColorStop(.55,"#e8cd8a");gold.addColorStop(1,"#c79c4e");
+x.fillStyle=gold;x.font="62px 'Ma Shan Zheng','Noto Serif SC',serif";
+var vl=wrap(E.v,880);
+vl.forEach(function(l,i){x.fillText(l,540,942+i*76)});
+var y=942+vl.length*76+6;
+x.strokeStyle="rgba(232,205,138,.45)";x.lineWidth=1;
+x.beginPath();x.moveTo(290,y);x.lineTo(790,y);x.stroke();
+x.fillStyle="rgba(246,241,226,.72)";x.font="25px 'Noto Serif SC',serif";
+x.fillText("匹 配 度",540,y+44);
+x.fillStyle="#e8cd8a";x.font="900 84px 'Noto Serif SC',serif";
+x.fillText(r.matchOf(r.main)+"%",540,y+118);
+x.fillStyle="#f6f1e2";x.font="34px 'Ma Shan Zheng','Noto Serif SC',serif";
+x.fillText(P.kw.slice(0,3).join("　·　")+"　|　天命拍档 "+P.partner,540,y+172);
+x.fillStyle="rgba(246,241,226,.85)";x.font="27px 'Noto Serif SC',serif";
+x.fillText("四柱 "+r.pil.year+" "+r.pil.month+" "+r.pil.day+(r.pil.hour?" "+r.pil.hour:"")+"　·　雅称"+P.alias+" · 五行"+P.elem+" · 方位"+P.dir,540,y+222);
+if(r.isHidden){x.fillStyle="#e07a5f";x.font="600 30px 'Noto Serif SC',serif";
+x.fillText("★ 隐藏命格 · 四种稀有命格之一 ★",540,210);}
+x.strokeStyle="rgba(232,205,138,.4)";x.lineWidth=1;
+x.beginPath();x.moveTo(300,1332);x.lineTo(620,1332);x.stroke();
+x.fillStyle="rgba(232,205,138,.9)";x.font="28px 'Noto Serif SC',serif";
+x.fillText("测 测 你 是 哪 颗 星",460,1382);
+
+// small vermilion seal
+x.fillStyle="#b3402f";x.fillRect(936,1246,86,86);
+x.fillStyle="#fdf3e3";x.font="30px 'Ma Shan Zheng',serif";
+if(r.isHidden){x.fillText("隐藏",979,1284);x.fillText("命格",979,1320)}
+else{x.fillText("本命",979,1284);x.fillText("星印",979,1320)}
+var a=document.createElement("a");
+a.download="七大行星测试-"+P.name+"-"+mingge+".png";
+a.href=c.toDataURL("image/png");a.click();
+$("toast").textContent="海报已生成，如未自动下载请截图保存本页。";
+}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);else go();
+}
+
+renderHome();
+track("打开页面");
+</script>
+</body>
+</html>

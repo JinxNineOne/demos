@@ -262,6 +262,16 @@ clip-path:polygon(0 74%,10% 44%,20% 68%,31% 34%,42% 64%,52% 40%,62% 70%,72% 36%,
 .form:before{content:"入 局 推 演";display:block;text-align:center;font-family:"Ma Shan Zheng",serif;font-size:26px;letter-spacing:.5em;text-indent:.5em;color:var(--gold2);margin-bottom:30px}
 input[type=date],select{color:var(--ink);border-bottom-color:rgba(237,230,211,.55);color-scheme:dark}
 select option{color:#1a1e26}
+/* 生日打字输入：年 / 月 / 日 三格 */
+.bdate-row{display:flex;align-items:flex-end;gap:10px;min-height:54px}
+.bfield{display:flex;align-items:baseline;gap:6px;border-bottom:1.5px solid rgba(237,230,211,.55);padding:10px 2px;transition:border-color .2s;min-width:0}
+.bfield:focus-within{border-bottom-color:var(--gold)}
+.bfield.y{flex:1.6}.bfield.m,.bfield.d{flex:1}
+.bfield input{width:100%;min-width:0;font:inherit;font-size:21px;letter-spacing:.14em;color:var(--ink);background:transparent;border:none;padding:0;text-align:center}
+.bfield input:focus{outline:none}
+.bfield input::placeholder{color:rgba(167,156,134,.5);font-size:15px;letter-spacing:.04em}
+.bfield span{flex:none;color:var(--muted);font-size:14px}
+.bhint{margin:8px 0 0;color:var(--muted);font-size:13px;letter-spacing:.14em}
 .gender button{border-color:rgba(237,230,211,.6);color:var(--ink)}
 .gender button.on{background:linear-gradient(180deg,#d8b96e,#a97e35);color:#191308;box-shadow:0 0 0 5px rgba(16,24,34,.9),0 0 0 6.5px var(--gold)}
 .bigbtn{background:linear-gradient(180deg,#c94f38,#9c3423);color:#fdf3e3;box-shadow:0 18px 38px rgba(156,52,35,.35)}
@@ -528,7 +538,7 @@ return '<svg viewBox="0 0 400 400" role="img" aria-label="'+P.name+'">'
 +front+"</svg>";
 }
 
-var state={gender:"",date:"",hour:"",answers:[],lock:false,result:null,mode:"quick",openWord:""};
+var state={gender:"",date:"",by:"",bm:"",bd:"",hour:"",answers:[],lock:false,result:null,mode:"quick",openWord:""};
 function curQS(){return state.mode==="deep"?DQS:QS}
 function modeName(){return state.mode==="deep"?"观星长卷":"星轨速测"}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
@@ -551,7 +561,11 @@ app.innerHTML=
 '<p class="intro">古人以星象观天，今人以星象观心。<br>填下生辰，选一卷作答，推演你的<b>本命星</b>与<b>日主命格</b>——<br>另有太阳、月球、白矮星、哈雷彗星四种<b>隐藏命格</b>，静候有缘人。<br>测完可与朋友同测，看谁与你星命相配。</p>'+
 '<div class="strip">'+ORDER.map(function(k){return '<div class="mini">'+planetSVG(k)+'<span>'+PLANETS[k].name+'</span></div>'}).join("")+'</div>'+
 '<div class="form"><div class="fgrid">'+
-'<div><label class="f" for="bdate">生 日（公历）</label><input type="date" id="bdate" min="1920-01-01" max="2026-12-31" value="'+state.date+'"></div>'+
+'<div><label class="f" for="byear">生 日（公历）</label><div class="bdate-row">'+
+'<div class="bfield y"><input id="byear" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="1999" autocomplete="bday-year" aria-label="出生年" value="'+state.by+'"><span>年</span></div>'+
+'<div class="bfield m"><input id="bmonth" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="06" autocomplete="bday-month" aria-label="出生月" value="'+state.bm+'"><span>月</span></div>'+
+'<div class="bfield d"><input id="bday" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="15" autocomplete="bday-day" aria-label="出生日" value="'+state.bd+'"><span>日</span></div>'+
+'</div><p class="bhint">打字输入年月日即可，不用滑动选</p></div>'+
 '<div><label class="f" for="bhour">出 生 时 辰（可选，推演更准）</label><select id="bhour">'+hourOpts+'</select></div>'+
 '</div>'+
 '<label class="f" style="text-align:center;margin-top:42px">选 择 卷 式</label>'+
@@ -566,14 +580,39 @@ app.innerHTML=
 '<div class="err" id="err"></div>'+
 '<p class="note">生日仅用于推算天干地支，不会上传或保存。<br>本测试为传统文化趣味解读，不构成命理建议。</p></div>';
 if(state.hour!=="")$("bhour").value=state.hour;
-function keepForm(){$("bdate")&&(state.date=$("bdate").value);$("bhour")&&(state.hour=$("bhour").value)}
+function keepForm(){if($("byear")){state.by=$("byear").value;state.bm=$("bmonth").value;state.bd=$("bday").value}if($("bhour"))state.hour=$("bhour").value}
+var bIds=["byear","bmonth","bday"],bMax=[4,2,2];
+bIds.forEach(function(id,idx){
+var el=$(id);
+el.addEventListener("input",function(){
+var v=el.value.replace(/\D/g,"").slice(0,bMax[idx]);el.value=v;
+$("err").textContent="";
+var advance=idx===0?v.length===4:(v.length===2||(v.length===1&&+v>(idx===1?1:3)));
+if(advance&&idx<2)$(bIds[idx+1]).focus();
+});
+el.addEventListener("paste",function(e){
+var t=((e.clipboardData||window.clipboardData).getData("text")||"").replace(/\D/g,"");
+if(t.length>=8){e.preventDefault();$("byear").value=t.slice(0,4);$("bmonth").value=t.slice(4,6);$("bday").value=t.slice(6,8);$("err").textContent="";$("bday").focus()}
+});
+el.addEventListener("keydown",function(e){
+if(e.key==="Enter"){$("start").click()}
+else if(e.key==="Backspace"&&!el.value&&idx>0){e.preventDefault();var prev=$(bIds[idx-1]);prev.focus();try{prev.setSelectionRange(prev.value.length,prev.value.length)}catch(err){}}
+});
+el.addEventListener("focus",function(){el.select()});
+});
 $("mQuick").onclick=function(){track("选精简版");keepForm();state.mode="quick";renderHome()};
 $("mDeep").onclick=function(){track("选详细版");keepForm();state.mode="deep";renderHome()};
-$("gF").onclick=function(){state.gender="女";state.date=$("bdate").value;state.hour=$("bhour").value;renderHome()};
-$("gM").onclick=function(){state.gender="男";state.date=$("bdate").value;state.hour=$("bhour").value;renderHome()};
+$("gF").onclick=function(){state.gender="女";keepForm();renderHome()};
+$("gM").onclick=function(){state.gender="男";keepForm();renderHome()};
 $("start").onclick=function(){
-state.date=$("bdate").value;state.hour=$("bhour").value;
-if(!state.date){$("err").textContent="请先填写生日，方能推演命盘。";return}
+keepForm();
+if(!state.by||!state.bm||!state.bd){$("err").textContent="请把生日填完整：年、月、日都要打字填上。";$(!state.by?"byear":!state.bm?"bmonth":"bday").focus();return}
+var y=+state.by,m=+state.bm,d=+state.bd,now=new Date(),dim=new Date(y,m,0).getDate();
+if(state.by.length!==4||y<1920||y>now.getFullYear()||m<1||m>12||d<1||d>dim||new Date(y,m-1,d)>now){
+$("err").textContent="这个生日好像不对，请检查年月日（比如 2 月没有 30 日）。";
+$(m<1||m>12?"bmonth":d<1||d>dim?"bday":"byear").focus();return}
+state.bm=("0"+m).slice(-2);state.bd=("0"+d).slice(-2);
+state.date=y+"-"+state.bm+"-"+state.bd;
 if(!state.gender){$("err").textContent="请选择性别，结果将以「丙火女 / 庚金男」式命格呈现。";return}
 state.answers=[];state.openWord="";renderQ(0);
 };

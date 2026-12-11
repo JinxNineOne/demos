@@ -131,7 +131,10 @@
     padding:11px 14px;color:#e8ecee}
   .stage.pen-mode .pen-card{display:block}
   .stage.pen-mode .tool-switch,.stage.pen-mode .log,.stage.pen-mode .hint,
-  .stage.pen-mode .sell-fab,.stage.pen-mode .cow-tag,.stage.pen-mode .glove-cursor{display:none !important}
+  .stage.pen-mode .sell-fab,.stage.pen-mode .cow-tag{display:none !important}
+  .stage.pen-grab{cursor:grab}
+  .stage.pen-grab.grabbing{cursor:grabbing}
+  @media (pointer:fine){.stage.pen-grab{cursor:none}}
   .pen-card .pen-title{font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--yellow)}
   .pen-card .pen-info{margin-top:3px;font-size:15px;font-weight:800;line-height:1.45}
   .pen-card .pen-info span{color:var(--soft);font-weight:700;font-size:13px}
@@ -139,9 +142,17 @@
   .pen-btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
   .pen-btns .btn{padding:9px 15px;min-height:40px;font-size:13.5px}
   .pen-btns .btn.picking{background:var(--red);color:#fff}
+  .pen-btns .btn.on{background:var(--yellow);color:#1a1d10;border-color:#ffe27a}
+  .pen-btns .btn:disabled{opacity:.45;cursor:not-allowed}
   @media (max-width:640px){
-    .pen-card{width:calc(100% - 24px);bottom:66px}
+    .pen-card{width:calc(100% - 24px);top:10px;bottom:auto;padding:8px 11px}
     .pen-btn{bottom:12px}
+    .pen-card .pen-title{font-size:11px}
+    .pen-card .pen-info{font-size:13.5px;line-height:1.35}
+    .pen-card .pen-info span{font-size:12px}
+    .pen-card .pen-msg{font-size:12px;line-height:1.4;min-height:17px}
+    .pen-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+    .pen-btns .btn{padding:8px 4px;min-height:38px;font-size:12.5px;justify-content:center;white-space:nowrap}
   }
 
   /* shop */
@@ -436,17 +447,21 @@
     <div class="hint" id="hint">按住拖动水枪开冲</div>
     <div class="rage-vignette" id="rageVignette"></div>
     <button class="sell-fab" id="sellFab" title="清洁度达到90%，可以卖给买家了"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v11M15 8.6c-.7-1-1.8-1.4-3-1.4-1.8 0-3 1-3 2.3 0 3.2 6.2 1.7 6.2 4.4 0 1.4-1.4 2.4-3.2 2.4-1.3 0-2.5-.5-3.2-1.5"/></svg><span>卖牛</span></button>
-    <button class="pen-btn" id="penBtn" title="去牛圈看看自家牛：喂食、配种、看小牛">
+    <button class="pen-btn" id="penBtn" title="去牛圈看看自家牛：喂食、配种、卖牛、手套拖牛">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V10M20 21V10M4 13h16M4 17h16M9 10V6.5M15 10V6.5M9 6.5h6"/></svg>
       <span id="penBtnText">去牛圈</span>
     </button>
     <div class="pen-card" id="penCard" aria-label="牛圈：点牛选中，点地面让它走过去">
       <div class="pen-title">牛圈 · 繁殖养牛场</div>
       <div class="pen-info" id="penInfo">点一头牛选中它</div>
-      <div class="pen-msg" id="penMsg">点地面，选中的牛自己走过去，镜头跟着它。不用你操作。</div>
+      <div class="pen-msg" id="penMsg">点地面，选中的牛自己走过去；点食槽喂食；手套模式按住牛就能拖。</div>
       <div class="pen-btns">
         <button class="btn btn-primary" id="penFeedBtn">喂食 · 8 金币</button>
         <button class="btn btn-primary" id="penMateBtn">配种</button>
+        <button class="btn btn-primary" id="penSellBtn">卖牛</button>
+        <button class="btn btn-ghost" id="penGrabBtn" aria-pressed="false" title="手套拖牛：按住一头牛，拖到哪放哪，甩快了它会滑出去">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true" style="vertical-align:-3px"><path d="M9.2 20.4v-5.6c-1.9-.2-3.2-1.6-3.2-3.6 0-1.3 1.1-2.1 2.2-1.8l1 .3V5.2a1.6 1.6 0 0 1 3.2 0v3.6V4a1.6 1.6 0 0 1 3.2 0v4.8V5.4a1.6 1.6 0 0 1 3.2 0v7c0 4.6-2.7 8-6.6 8h-3Z" fill="#f5c518" stroke="#15181b" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.4 20.2h8.4v2.4H8.4z" fill="#e8ecee" stroke="#15181b" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          手套拖牛</button>
         <button class="btn btn-ghost" id="penCalfBtn">看小牛</button>
         <button class="btn btn-ghost" id="penWideBtn">全景</button>
       </div>
@@ -558,7 +573,7 @@
       <button class="btn btn-primary" id="skipBtn">换一头牛
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
-      <p class="note">硬泥先<b>泡泡</b>软化，油污用<b>刷子</b>刷，背面点<b>手套</b>转身。愉悦值<b>跌破30</b>牛会发怒乱跑，<b>跌破10</b>直接撞飞你、洗澡失败；清洁<b>90%</b>就能卖牛：选对话或<b>自己打字吹牛</b>跟买家博弈，吹得好涨价，骂人、狮子大开口会涨<b>怒气</b>，怒气满了他会放牛撞你、交易告吹。最后10%泥点闪白光。熟客订单在画面上方，达标点<b>交牛结账</b>得金币和好感，报酬三成自动还贷；客人的牛不能卖，自由洗的牛才能卖。升级不只涨数字：解锁新客人、新牛种、青苔、SPA区。</p>
+      <p class="note">硬泥先<b>泡泡</b>软化，油污用<b>刷子</b>刷，背面点<b>手套</b>转身。愉悦值<b>跌破30</b>牛会发怒乱跑，<b>跌破10</b>直接撞飞你、洗澡失败；清洁<b>90%</b>就能卖牛：选对话或<b>自己打字吹牛</b>跟买家博弈，吹得好涨价，骂人、狮子大开口会涨<b>怒气</b>，怒气满了他会放牛撞你、交易告吹。最后10%泥点闪白光。熟客订单在画面上方，达标点<b>交牛结账</b>得金币和好感，报酬三成自动还贷；客人的牛不能卖，自由洗的牛才能卖。点<b>去牛圈</b>能喂食（点食槽也行）、配种生小牛，牛圈里的牛也能<b>卖给买家</b>博弈（喂饱、养大更值钱，最后一头不能卖），点<b>手套拖牛</b>还能按住牛拖来拖去、甩出去。升级不只涨数字：解锁新客人、新牛种、青苔、SPA区。</p>
     </div>
   </div>
 
@@ -1543,12 +1558,111 @@
   });
   var roof=new THREE.Mesh(new THREE.BoxGeometry(4.9,0.12,3.0),std(0x4a4e52,0.8));
   roof.position.set(0,2.55,0); roof.rotation.x=0.16; roof.castShadow=true; shelter.add(roof);
-  var trough=new THREE.Group(); trough.position.set(4.9,0,3.4); trough.rotation.y=-0.4; penScene.add(trough);
-  var troughBody=new THREE.Mesh(new THREE.BoxGeometry(2.0,0.42,0.62),std(0x5d4a33,0.9));
-  troughBody.position.y=0.32; troughBody.castShadow=true; trough.add(troughBody);
-  var troughFeed=new THREE.Mesh(new THREE.BoxGeometry(1.84,0.1,0.48),
-    new THREE.MeshStandardMaterial({map:strawTexture(),roughness:1}));
-  troughFeed.position.y=0.55; trough.add(troughFeed);
+  /* food trough: slanted plank bin on legs, heaped feed, sign, sack + bucket.
+     Clicking it feeds the selected cow (same as the 喂食 button). */
+  var trough=new THREE.Group(); trough.position.set(4.95,0,3.15); trough.rotation.y=-0.35; penScene.add(trough);
+  var troughMeshes=[], troughFeedGroup=new THREE.Group(), troughFeedLevel=1;
+  (function buildTrough(){
+    var plankM=new THREE.MeshStandardMaterial({map:plankTexture('#8a6a44','#75582f'),roughness:0.95});
+    var darkWood=std(0x5d4a33,0.95), rimM=std(0x6e5638,0.9), ironM=std(0x3a3f44,0.55,0.6);
+    function tAdd(mesh){ mesh.castShadow=true; mesh.receiveShadow=true;
+      trough.add(mesh); troughMeshes.push(mesh); return mesh; }
+    function tBox(w,h,d,mat,x,y,z,rx,rz){
+      var m=tAdd(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat));
+      m.position.set(x,y,z); if(rx) m.rotation.x=rx; if(rz) m.rotation.z=rz; return m;
+    }
+    /* legs + braces */
+    [[-1.38,-0.34],[1.38,-0.34],[-1.38,0.34],[1.38,0.34]].forEach(function(p){
+      tBox(0.13,0.62,0.13,darkWood,p[0],0.31,p[1],p[1]>0?0.14:-0.14,p[0]>0?-0.1:0.1);
+    });
+    [-1.38,1.38].forEach(function(x){ tBox(0.09,0.09,0.85,darkWood,x,0.18,0); });
+    [-0.36,0.36].forEach(function(z){ tBox(2.85,0.09,0.09,darkWood,0,0.16,z); });
+    /* slanted plank sides + ends, dark cavity inside */
+    tBox(3.2,0.58,0.09,plankM,0,0.62,0.42,0.3);
+    tBox(3.2,0.58,0.09,plankM,0,0.62,-0.42,-0.3);
+    tBox(0.09,0.58,0.78,plankM,-1.56,0.62,0,0,0.3);
+    tBox(0.09,0.58,0.78,plankM,1.56,0.62,0,0,-0.3);
+    tBox(3.0,0.1,0.66,std(0x3d2f1e,1),0,0.44,0);
+    /* rim rails + iron bands + bolts */
+    tBox(3.34,0.1,0.16,rimM,0,0.92,0.5);
+    tBox(3.34,0.1,0.16,rimM,0,0.92,-0.5);
+    tBox(0.16,0.1,1.06,rimM,-1.66,0.92,0);
+    tBox(0.16,0.1,1.06,rimM,1.66,0.92,0);
+    [-1.15,0,1.15].forEach(function(x){
+      tBox(0.09,0.62,0.05,ironM,x,0.62,0.52,0.3);
+      tBox(0.09,0.62,0.05,ironM,x,0.62,-0.52,-0.3);
+      [-0.52,0.52].forEach(function(z){
+        var bolt=tAdd(new THREE.Mesh(new THREE.SphereGeometry(0.035,8,6),ironM));
+        bolt.position.set(x,0.82,z);
+      });
+    });
+    /* heaped feed: hay mounds, green silage, carrots, corn, loose strands */
+    trough.add(troughFeedGroup);
+    var hayM=new THREE.MeshStandardMaterial({map:strawTexture(),roughness:1});
+    var silageM=std(0x6d8f3e,1);
+    function fAdd(mesh){ mesh.castShadow=true; mesh.receiveShadow=true;
+      troughFeedGroup.add(mesh); troughMeshes.push(mesh); return mesh; }
+    for(var i=0;i<6;i++){
+      var mound=fAdd(new THREE.Mesh(new THREE.SphereGeometry(0.42,18,12),i%2?silageM:hayM));
+      mound.scale.set(1.15,0.42,0.78);
+      mound.position.set(-1.3+i*0.52,0.86,(i%2?0.1:-0.08));
+      mound.rotation.y=Math.random()*3;
+    }
+    for(var ci=0;ci<9;ci++){
+      var carrot=fAdd(new THREE.Mesh(new THREE.ConeGeometry(0.045,0.3,8),std(0xe07b2a,0.8)));
+      carrot.position.set(-1.4+Math.random()*2.8,1.0,(Math.random()-0.5)*0.55);
+      carrot.rotation.set(Math.PI/2+(Math.random()-0.5)*0.7,0,Math.random()*3);
+      var corn=fAdd(new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.26,10),std(0xf2c230,0.8)));
+      corn.position.set(-1.4+Math.random()*2.8,1.0,(Math.random()-0.5)*0.55);
+      corn.rotation.set(Math.PI/2,0,Math.random()*3);
+    }
+    for(var si=0;si<26;si++){
+      var strand=fAdd(new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.5,5),
+        std(si%3?0xd9bc76:0x87a85c,1)));
+      strand.position.set(-1.45+Math.random()*2.9,1.02,(Math.random()-0.5)*0.6);
+      strand.rotation.set(Math.PI/2+(Math.random()-0.5)*0.9,0,Math.random()*3);
+    }
+    /* sign board behind the trough */
+    var signC=makeCanvas(512,160), sx=signC.getContext('2d');
+    sx.fillStyle='#6e5638'; sx.fillRect(0,0,512,160);
+    for(var pi=0;pi<4;pi++){ sx.fillStyle=pi%2?'rgba(0,0,0,.16)':'rgba(255,255,255,.05)';
+      sx.fillRect(0,pi*40,512,40); }
+    sx.strokeStyle='rgba(0,0,0,.45)'; sx.lineWidth=4; sx.strokeRect(6,6,500,148);
+    sx.fillStyle='#ffe9a8'; sx.font='900 74px "PingFang SC","Microsoft YaHei",sans-serif';
+    sx.textAlign='center'; sx.textBaseline='middle';
+    sx.fillText('饲料 · 食槽',256,84);
+    var signTex=new THREE.CanvasTexture(signC); signTex.colorSpace=THREE.SRGBColorSpace;
+    [-0.85,0.85].forEach(function(x){ tBox(0.1,1.85,0.1,darkWood,x,0.92,-0.92); });
+    var sign=tAdd(new THREE.Mesh(new THREE.BoxGeometry(2.0,0.62,0.07),
+      [darkWood,darkWood,darkWood,darkWood,
+       new THREE.MeshStandardMaterial({map:signTex,roughness:0.9}),darkWood]));
+    sign.position.set(0,1.68,-0.92); sign.rotation.x=-0.06;
+    /* feed sack + bucket + spilled hay beside the trough */
+    var sack=tAdd(new THREE.Mesh(new THREE.SphereGeometry(0.42,18,14),std(0xb59a6e,1)));
+    sack.scale.set(1,1.12,0.9); sack.position.set(2.15,0.42,0.55);
+    var sackTop=tAdd(new THREE.Mesh(new THREE.ConeGeometry(0.2,0.34,12),std(0xa68a5c,1)));
+    sackTop.position.set(2.15,0.98,0.55); sackTop.rotation.z=0.25;
+    var sackBand=tAdd(new THREE.Mesh(new THREE.TorusGeometry(0.2,0.035,8,20),std(0xc0392b,0.8)));
+    sackBand.position.set(2.15,0.84,0.55); sackBand.rotation.x=Math.PI/2;
+    var bucket=tAdd(new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.23,0.46,20,1,true),
+      new THREE.MeshStandardMaterial({color:0x3f6d8e,roughness:0.45,metalness:0.55,side:THREE.DoubleSide})));
+    bucket.position.set(-2.1,0.23,0.6);
+    var bucketFeed=tAdd(new THREE.Mesh(new THREE.CircleGeometry(0.27,20),hayM));
+    bucketFeed.rotation.x=-Math.PI/2; bucketFeed.position.set(-2.1,0.42,0.6);
+    var handle=tAdd(new THREE.Mesh(new THREE.TorusGeometry(0.3,0.025,8,24,Math.PI),ironM));
+    handle.position.set(-2.1,0.46,0.6); handle.rotation.z=0.5;
+    var spill=tAdd(new THREE.Mesh(new THREE.CircleGeometry(0.85,24),
+      new THREE.MeshStandardMaterial({map:strawTexture(),roughness:1,transparent:true,opacity:0.75})));
+    spill.rotation.x=-Math.PI/2; spill.position.set(0.4,0.02,1.05); spill.scale.set(1.5,0.7,1);
+  })();
+  /* where a cow stands to eat: head over the rim, slot along the trough */
+  function penFeedSpot(cowG){
+    var slot=(Math.floor(Math.random()*3)-1)*0.8;
+    var axis=new THREE.Vector3(0.939,0,0.343);       /* trough long axis */
+    var toward=new THREE.Vector3(-0.59,0,-0.81);     /* approach from NW */
+    var dist=2.3*(cowG?Math.max(0.55,cowG.userData.scaleMul):1);
+    return trough.position.clone().addScaledVector(axis,slot).addScaledVector(toward,dist);
+  }
   [[5.9,-3.6,0.8],[6.7,-2.9,0.62],[-6.8,3.2,0.7]].forEach(function(b){
     var bale=new THREE.Mesh(new THREE.CylinderGeometry(b[2],b[2],1.05,22),
       new THREE.MeshStandardMaterial({map:strawTexture(),roughness:1}));
@@ -1607,6 +1721,7 @@
     t.wrapS=THREE.RepeatWrapping; return t;
   }
   var penCows=[], penCowMeshes=[], penSelected=null, penFollow=null, penMatePick=false, penPair=null;
+  var penGrabMode=false, penDrag=null; /* glove drag: {cow,offX,offZ,tx,tz,vx,vz,moved} */
   var penPausedAt=0, penCardTick=0, calfCursor=0;
   var CALF_NAMES=['小花','豆豆','奶糖','阿宝','小满','团团','糯米','布丁'];
   function buildPenCow(breedIdx,name,sex,scaleMul){
@@ -1670,7 +1785,8 @@
     group.userData={
       breedIdx:breedIdx,breed:c.breed,name:name,sex:sex,inner:inner,head:head,
       legs:legs,tailPivot:tailPivot,scaleMul:scaleMul,growth:scaleMul>=0.9?1:scaleMul,
-      satiety:55+Math.random()*35,affection:0,cooldown:0,
+      satiety:55+Math.random()*35,affection:0,cooldown:0,sellCooldown:0,
+      lift:0,slideVX:0,slideVZ:0,speedMul:1,
       target:null,eatAfter:false,eatT:0,grazeT:0,idleT:2+Math.random()*7,
       walkPhase:Math.random()*6,yaw:Math.random()*Math.PI*2,moving:false
     };
@@ -1685,15 +1801,29 @@
   });
   penSelected=penCows[0];
   function penMsg(text){ $('penMsg').textContent=text; }
+  /* what a pen cow is worth: breed rarity, growth, condition, affection */
+  function penCowValue(u){
+    var base=(RARITY[u.breed]||{coins:60}).coins*6;
+    var v=base*(0.45+0.55*u.growth)*(0.88+u.satiety/450+Math.min(u.affection,12)*0.012);
+    return Math.max(40,Math.round(v/10)*10);
+  }
   function renderPenCard(){
     var u=penSelected?penSelected.userData:null;
+    $('penGrabBtn').classList.toggle('on',penGrabMode);
+    $('penGrabBtn').setAttribute('aria-pressed',penGrabMode?'true':'false');
     if(!u){ $('penInfo').textContent='点一头牛选中它'; return; }
     var stage=u.growth<1?'小牛 · 成长 '+Math.round(u.growth*100)+'%':'成年';
     $('penInfo').innerHTML=u.name+' <span>'+u.breed+' · '+u.sex+'牛 · '+stage+
       ' · 饱食 '+Math.round(u.satiety)+' · 亲密度 '+u.affection+
+      ' · 估价约 '+penCowValue(u)+' 金币'+
       (u.cooldown>0?' · 配种冷却 '+Math.ceil(u.cooldown)+' 秒':'')+'</span>';
     $('penMateBtn').classList.toggle('picking',penMatePick);
     $('penMateBtn').textContent=penMatePick?'点另一头牛配种…':'配种';
+    var sellBtn=$('penSellBtn');
+    sellBtn.disabled=penCows.length<=1||u.sellCooldown>0;
+    sellBtn.textContent=penCows.length<=1?'卖牛（留一头）':
+      u.sellCooldown>0?'卖牛（买家 '+Math.ceil(u.sellCooldown)+' 秒后回来）':
+      '卖牛 · 约 '+penCowValue(u);
   }
   function selectPenCow(cowG,msg){
     penSelected=cowG; penFollow=cowG;
@@ -1743,10 +1873,29 @@
     renderHUD();
   }
   var penRay=new THREE.Raycaster();
-  function penPointer(e){
+  var penGroundPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+  function penRaycast(e){
     var r=stage.getBoundingClientRect();
     var ndc=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-(((e.clientY-r.top)/r.height)*2-1));
     penRay.setFromCamera(ndc,penCamera);
+    return penRay;
+  }
+  function penGroundPoint(e){
+    var p=new THREE.Vector3();
+    return penRaycast(e).ray.intersectPlane(penGroundPlane,p)?p:null;
+  }
+  function feedSelectedCow(){
+    if(!penSelected){ penMsg('先点一头牛选中它，再喂食。'); return; }
+    if(penDrag&&penDrag.cow===penSelected){ penMsg('手里还捏着它呢，先放下再喂。'); return; }
+    if(state.coins<8){ toast('金币不够喂食（8 金币），先回澡堂洗牛赚钱'); return; }
+    state.coins-=8; troughFeedLevel=1;
+    penWalkTo(penSelected,penFeedSpot(penSelected),true);
+    penFollow=penSelected;
+    penMsg(penSelected.userData.name+'去食槽吃饭了，饲料刚添满。');
+    renderHUD(); renderPenCard();
+  }
+  function penPointer(e){
+    penRaycast(e);
     var hits=penRay.intersectObjects(penCowMeshes,false);
     if(hits.length){
       var cowG=hits[0].object.userData.penCow;
@@ -1755,11 +1904,12 @@
         tryMate(penSelected,cowG);
         renderPenCard();
       } else {
-        selectPenCow(cowG,'选中了'+cowG.userData.name+'。点地面它就走过去；喂食、配种都在下面。');
+        selectPenCow(cowG,'选中了'+cowG.userData.name+'。点地面它就走过去，点食槽喂它，下面也能卖它。');
         moo(0.35,1.0,false,'happy');
       }
       return;
     }
+    if(penRay.intersectObjects(troughMeshes,false).length){ feedSelectedCow(); return; }
     var groundHit=penRay.intersectObject(penGround,false);
     if(groundHit.length&&penSelected){
       penMatePick=false;
@@ -1771,14 +1921,69 @@
       renderPenCard();
     }
   }
-  $('penFeedBtn').addEventListener('click',function(){
-    if(!penSelected) return;
-    if(state.coins<8){ toast('金币不够喂食（8 金币），先回澡堂洗牛赚钱'); return; }
-    state.coins-=8;
-    penWalkTo(penSelected,new THREE.Vector3(4.0,0,2.7),true);
-    penFollow=penSelected;
-    penMsg(penSelected.userData.name+'去食槽吃饭了。');
-    renderHUD(); renderPenCard();
+  /* glove drag in the pen: press a cow, drag it around, fling it if you dare */
+  function penGrabDown(e){
+    penRaycast(e);
+    var hits=penRay.intersectObjects(penCowMeshes,false);
+    if(!hits.length){ penMsg('没捏到牛。手套模式要按住一头牛再拖。'); return false; }
+    var cowG=hits[0].object.userData.penCow, u=cowG.userData;
+    if(penPair&&(penPair.a===cowG||penPair.b===cowG)){
+      penMsg(u.name+'正忙着谈恋爱，先别捏它。'); return false;
+    }
+    var gp=penGroundPoint(e); if(!gp) return false;
+    selectPenCow(cowG);
+    u.target=null; u.eatAfter=false; u.eatT=0; u.grazeT=0;
+    u.slideVX=0; u.slideVZ=0;
+    penDrag={cow:cowG,offX:cowG.position.x-gp.x,offZ:cowG.position.z-gp.z,
+      tx:cowG.position.x,tz:cowG.position.z,vx:0,vz:0,moved:0,lastT:performance.now()};
+    penMsg('捏住'+u.name+'了，拖到哪放哪。甩快了它会滑出去。');
+    moo(0.5,u.growth<1?1.3:1.0,false,'happy'); buzz(20);
+    return true;
+  }
+  function penGrabMove(e){
+    if(!penDrag) return;
+    var gp=penGroundPoint(e); if(!gp) return;
+    var now=performance.now(), dtm=Math.max(0.008,(now-penDrag.lastT)/1000);
+    var nx=THREE.MathUtils.clamp(gp.x+penDrag.offX,-PEN_BOUNDS.x,PEN_BOUNDS.x);
+    var nz=THREE.MathUtils.clamp(gp.z+penDrag.offZ,-PEN_BOUNDS.z,PEN_BOUNDS.z);
+    penDrag.vx=penDrag.vx*0.55+((nx-penDrag.tx)/dtm)*0.45;
+    penDrag.vz=penDrag.vz*0.55+((nz-penDrag.tz)/dtm)*0.45;
+    penDrag.moved+=Math.hypot(nx-penDrag.tx,nz-penDrag.tz);
+    penDrag.tx=nx; penDrag.tz=nz; penDrag.lastT=now;
+  }
+  function penGrabUp(){
+    if(!penDrag) return;
+    var cowG=penDrag.cow, u=cowG.userData;
+    var speed=Math.hypot(penDrag.vx,penDrag.vz);
+    if(speed>2.2&&penDrag.moved>0.4){
+      u.slideVX=THREE.MathUtils.clamp(penDrag.vx,-7,7);
+      u.slideVZ=THREE.MathUtils.clamp(penDrag.vz,-7,7);
+      moo(0.85,u.growth<1?1.35:1.1,true,'pain'); buzz(35);
+      penMsg(u.name+'被甩出去了，滑一段自己站稳。');
+    } else {
+      var nearTrough=cowG.position.distanceTo(trough.position)<2.6;
+      penMsg(nearTrough?u.name+'放食槽边了，点食槽或「喂食」它就开吃。'
+        :u.name+'放好了，站在原地眨眼睛。');
+      if(penDrag.moved>0.4) moo(0.4,u.growth<1?1.3:0.95,false,'happy');
+    }
+    u.idleT=3+Math.random()*5;
+    penDrag=null;
+    renderPenCard();
+  }
+  function setPenGrabMode(on){
+    penGrabMode=on; penMatePick=false;
+    if(!on&&penDrag) penGrabUp();
+    stage.classList.toggle('pen-grab',on&&state.scene==='pen');
+    gloveCursor.classList.toggle('show',on&&state.scene==='pen'&&pointerInside);
+    if(on) penMsg('手套模式：按住一头牛，拖到哪放哪，甩快了它会滑出去。');
+    renderPenCard();
+  }
+  $('penFeedBtn').addEventListener('click',feedSelectedCow);
+  $('penSellBtn').addEventListener('click',function(){ openPenBuyer(); });
+  $('penGrabBtn').addEventListener('click',function(){
+    state.interacted=true; ensureAudio();
+    if(AC&&AC.state==='suspended') AC.resume();
+    setPenGrabMode(!penGrabMode); buzz(15);
   });
   $('penMateBtn').addEventListener('click',function(){
     if(!penSelected||penPair) return;
@@ -1807,9 +2012,16 @@
       penPausedAt=performance.now();
       if(!penSelected) penSelected=penCows[0];
       penFollow=null; penMatePick=false;
-      penMsg('点一头牛选中它，点地面它自己走过去。喂食、配种、看小牛都在下面。');
+      stage.classList.toggle('pen-grab',penGrabMode);
+      gloveCursor.classList.toggle('show',penGrabMode&&pointerInside);
+      penMsg(penGrabMode?'手套模式：按住一头牛，拖到哪放哪。'
+        :'点牛选中，点地面它自己走过去，点食槽喂食。下面能配种、卖牛、手套拖牛。');
       renderPenCard();
     } else {
+      if(penDrag) penGrabUp();
+      stage.classList.remove('pen-grab','grabbing');
+      gloveCursor.classList.remove('squeeze');
+      gloveCursor.classList.toggle('show',state.mode==='grab'&&pointerInside);
       if(state.timerOn&&penPausedAt) state.startedAt+=performance.now()-penPausedAt;
       penPausedAt=0;
       log('<b>回澡堂了。</b>'+(state.order?state.order.guest.name+'的牛还在池子里等着。':'继续洗牛赚钱，牛圈的牛等你喂。'));
@@ -1844,6 +2056,8 @@
     penCows.forEach(function(cowG){
       var u=cowG.userData;
       u.cooldown=Math.max(0,u.cooldown-dt);
+      u.sellCooldown=Math.max(0,u.sellCooldown-dt);
+      u.speedMul+=(1-u.speedMul)*Math.min(1,dt*0.8);
       u.satiety=Math.max(0,u.satiety-dt*0.22);
       if(u.growth<1){
         u.growth=Math.min(1,u.growth+dt/150);
@@ -1852,8 +2066,44 @@
         if(u.growth>=1) penMsg(u.name+'长大成年了，可以配种了。');
       }
       var wasMoving=u.moving; u.moving=false;
-      if(u.eatT>0){
+      var dragged=penDrag&&penDrag.cow===cowG;
+      var sliding=Math.hypot(u.slideVX,u.slideVZ)>0.25;
+      if(dragged){
+        /* glove holds it: spring toward the hand, lifted, legs paddling */
+        var k=Math.min(1,dt*11);
+        var mvx=(penDrag.tx-cowG.position.x)*k, mvz=(penDrag.tz-cowG.position.z)*k;
+        cowG.position.x+=mvx; cowG.position.z+=mvz;
+        var dsp=Math.hypot(mvx,mvz)/Math.max(dt,0.001);
+        u.moving=dsp>0.25;
+        if(u.moving){
+          var dYaw=Math.atan2(mvz,-mvx);
+          var dDiff=Math.atan2(Math.sin(dYaw-u.yaw),Math.cos(dYaw-u.yaw));
+          u.yaw+=dDiff*Math.min(1,dt*6);
+          u.walkPhase+=dt*(5+dsp*2.2);
+        }
+        u.lift+=(0.38-u.lift)*Math.min(1,dt*9);
+      } else if(sliding){
+        cowG.position.x+=u.slideVX*dt; cowG.position.z+=u.slideVZ*dt;
+        if(cowG.position.x<-PEN_BOUNDS.x||cowG.position.x>PEN_BOUNDS.x){
+          cowG.position.x=THREE.MathUtils.clamp(cowG.position.x,-PEN_BOUNDS.x,PEN_BOUNDS.x);
+          u.slideVX*=-0.35; moo(0.5,1.05,false,'pain');
+        }
+        if(cowG.position.z<-PEN_BOUNDS.z||cowG.position.z>PEN_BOUNDS.z){
+          cowG.position.z=THREE.MathUtils.clamp(cowG.position.z,-PEN_BOUNDS.z,PEN_BOUNDS.z);
+          u.slideVZ*=-0.35; moo(0.5,1.05,false,'pain');
+        }
+        var fric=Math.exp(-dt*2.4); u.slideVX*=fric; u.slideVZ*=fric;
+        u.moving=true; u.walkPhase+=dt*9;
+        u.lift+=(0.1-u.lift)*Math.min(1,dt*6);
+      } else {
+        u.lift+=(0-u.lift)*Math.min(1,dt*10);
+        if(Math.abs(u.lift)<0.002) u.lift=0;
+      }
+      if(dragged||sliding){
+        /* held or sliding: no eating, walking or idle wandering */
+      } else if(u.eatT>0){
         u.eatT-=dt;
+        troughFeedLevel=Math.max(0.35,troughFeedLevel-dt*0.16);
         u.head.rotation.z+=(0.62-u.head.rotation.z)*Math.min(1,dt*6);
         if(u.eatT<=0){
           u.satiety=Math.min(100,u.satiety+38); u.affection++;
@@ -1874,7 +2124,7 @@
           var desiredYaw=Math.atan2(dir.z,-dir.x);
           var yawDiff=Math.atan2(Math.sin(desiredYaw-u.yaw),Math.cos(desiredYaw-u.yaw));
           u.yaw+=yawDiff*Math.min(1,dt*5.5);
-          var speed=(u.growth<1?1.55:1.12)*(0.45+0.55*Math.min(1,dist));
+          var speed=(u.growth<1?1.55:1.12)*(0.45+0.55*Math.min(1,dist))*u.speedMul;
           cowG.position.addScaledVector(dir,speed*dt);
           cowG.position.x=THREE.MathUtils.clamp(cowG.position.x,-PEN_BOUNDS.x,PEN_BOUNDS.x);
           cowG.position.z=THREE.MathUtils.clamp(cowG.position.z,-PEN_BOUNDS.z,PEN_BOUNDS.z);
@@ -1897,8 +2147,9 @@
       u.legs.forEach(function(leg){
         leg.rotation.z+=(Math.sin(u.walkPhase+leg.userData.phase)*(u.moving?0.55:0)-leg.rotation.z)*Math.min(1,dt*14);
       });
-      u.inner.position.y=u.moving?Math.abs(Math.sin(u.walkPhase))*0.055:Math.sin(t*1.5+cowG.position.x)*0.012;
+      u.inner.position.y=u.lift+(u.moving?Math.abs(Math.sin(u.walkPhase))*0.055:Math.sin(t*1.5+cowG.position.x)*0.012);
       u.inner.rotation.z=u.moving?Math.sin(u.walkPhase)*0.03:0;
+      u.inner.rotation.x=u.lift>0.03?Math.sin(t*9+cowG.position.x)*0.07*(u.lift/0.38):0;
       if(u.eatT<=0){
         var headTarget=u.grazeT>0?0.58:u.moving?Math.sin(u.walkPhase*2)*0.05:Math.sin(t*0.9+cowG.position.z)*0.04;
         u.head.rotation.z+=(headTarget-u.head.rotation.z)*Math.min(1,dt*5);
@@ -1921,6 +2172,10 @@
       var rs=penSelected.scale.x*(1+Math.sin(t*4)*0.05);
       penRing.scale.set(rs,rs,1);
     } else penRing.visible=false;
+    /* feed heap sinks as cows eat, refills on the next 喂食 */
+    var feedScale=0.8+0.2*troughFeedLevel;
+    troughFeedGroup.scale.y+=(feedScale-troughFeedGroup.scale.y)*Math.min(1,dt*4);
+    troughFeedGroup.position.y=0.88*(1-troughFeedGroup.scale.y);
     penMarkerT+=dt;
     penMarker.material.opacity=Math.max(0,0.9-penMarkerT*0.9);
     var ms=1+penMarkerT*1.6; penMarker.scale.set(ms,ms,1);
@@ -2612,6 +2867,10 @@
     setMode('brush'); buzz(15);
   });
   document.addEventListener('keydown',function(e){
+    if(state.scene==='pen'){
+      if(e.key==='g'||e.key==='G') setPenGrabMode(!penGrabMode);
+      return;
+    }
     if(e.key==='g'||e.key==='G') setMode('grab');
     else if(e.key==='h'||e.key==='H') setMode('spray');
     else if(e.key==='f'||e.key==='F') setMode('foam');
@@ -2642,10 +2901,12 @@
     });
   });
   function moveGloveCursor(e){
+    pointerInside=true;
     var r=stage.getBoundingClientRect();
     gloveCursor.style.left=(e.clientX-r.left)+'px';
     gloveCursor.style.top=(e.clientY-r.top)+'px';
-    gloveCursor.classList.toggle('show',state.mode==='grab');
+    gloveCursor.classList.toggle('show',
+      state.scene==='pen'?penGrabMode:state.mode==='grab');
   }
   var activePointer=null, dragKind=null; // 'spray' | 'grab' | 'rotate'
   var lastClientX=0, lastClientY=0, lastMoveAt=0;
@@ -2659,7 +2920,19 @@
       ||e.target.closest('.pen-btn')||e.target.closest('.pen-card')) return;
     state.interacted=true; ensureAudio();
     if(AC && AC.state==='suspended') AC.resume();
-    if(state.scene==='pen'){ penPointer(e); return; }
+    if(state.scene==='pen'){
+      if(state.buyerOpen) return;
+      moveGloveCursor(e);
+      if(penGrabMode){
+        if(penGrabDown(e)){
+          activePointer=e.pointerId;
+          try{ stage.setPointerCapture(e.pointerId); }catch(err){}
+          dragKind='pen-grab';
+          stage.classList.add('grabbing'); gloveCursor.classList.add('squeeze');
+        }
+      } else penPointer(e);
+      return;
+    }
     activePointer=e.pointerId;
     stage.setPointerCapture(e.pointerId);
     updatePointer(e); moveGloveCursor(e);
@@ -2698,7 +2971,12 @@
     }
   });
   stage.addEventListener('pointermove',function(e){
-    if(state.scene==='pen') return;
+    if(state.scene==='pen'){
+      if(activePointer!==null && e.pointerId!==activePointer) return;
+      moveGloveCursor(e);
+      if(dragKind==='pen-grab') penGrabMove(e);
+      return;
+    }
     if(activePointer!==null && e.pointerId!==activePointer) return;
     updatePointer(e); moveGloveCursor(e);
     if(!dragKind) return;
@@ -2728,7 +3006,10 @@
   function endPointer(e){
     if(activePointer!==null && e.pointerId!==activePointer) return;
     activePointer=null;
-    if(dragKind==='grab'){
+    if(dragKind==='pen-grab'){
+      stage.classList.remove('grabbing'); gloveCursor.classList.remove('squeeze');
+      penGrabUp();
+    } else if(dragKind==='grab'){
       phys.grabbing=false;
       stage.classList.remove('grabbing'); gloveCursor.classList.remove('squeeze');
       // fling: keep whichever is faster, spring velocity or hand velocity
@@ -2920,7 +3201,11 @@ var BUYERS=[
 {name:'陈总 · 牧场主',temper:0.72,open:'这牛我看着顺眼。开个价吧，合适我就牵走。'}
 ];
 var buyer=null, buyerPausedAt=0;
-function spotChance(){ // chance the buyer spots remaining dirt
+function spotChance(){ // chance the buyer spots a flaw (dirt in wash, hunger in pen)
+if(buyer&&buyer.penCow){
+var s=buyer.penCow.userData.satiety;
+return s<30?0.5:s<50?0.2:0.04;
+}
 if(state.pct>=100) return 0.02;
 return Math.pow(Math.max(0,(100-state.pct))/10,1.15)*0.62;
 }
@@ -2939,19 +3224,30 @@ card.classList.remove('mad'); void card.offsetWidth; card.classList.add('mad'); 
 function renderBuyer(){
 if(!buyer) return;
 $('buyerName').textContent=buyer.name;
+if(buyer.penCow){
+var pu=buyer.penCow.userData;
+$('buyerDesc').textContent=pu.name+' · '+pu.breed+' · '+pu.sex+'牛 · '
++(pu.growth<1?'小牛（成长 '+Math.round(pu.growth*100)+'%）':'成年')
++' · 饱食 '+Math.round(pu.satiety)+' · 亲密度 '+pu.affection;
+} else {
 $('buyerDesc').textContent='清洁度 '
 +Math.floor(state.pct)+'% · 愉悦值 '+Math.round(state.mood)+'（'+moodWord(state.mood)+'）';
+}
 $('buyerOffer').textContent=Math.round(buyer.offer)+' 金币';
 var note=$('buyerNote');
 if(buyer.done){
 note.className='note'; note.textContent='成交！金币已入账，牛被牵走了。累计已卖出 '+state.sold+' 头。';
 } else if(buyer.spotted){
 note.className='note bad';
-note.textContent='买家已经看出来牛没洗干净，报价大砍。洗到 100% 再卖能拿满价。';
+note.textContent=buyer.penCow?'买家看出来它没喂饱，报价大砍。先喂到饱食 50 以上再卖更划算。'
+:'买家已经看出来牛没洗干净，报价大砍。洗到 100% 再卖能拿满价。';
 } else {
 note.className='note';
 note.textContent='耐心还剩 '+buyer.patience+' 轮。'
 +(buyer.anger>=72?'他快爆发了，再惹他就放牛撞你！'
+:buyer.penCow?(buyer.penCow.userData.satiety<50
+?'它有点饿，有被买家看穿压价的风险（约 '+Math.round(spotChance()*100)+'%）。'
+:'状态不错，放心吹、放心还价。')
 :state.pct<100?'没洗干净有被看穿的风险（约 '+Math.round(spotChance()*100)+'%）。'
 :'100% 全干净，放心吹、放心还价。');
 }
@@ -2963,38 +3259,69 @@ var talkOff=buyer.done||buyer.patience<=0||buyer.locked||buyer.dealPending;
 $('talkText').disabled=talkOff; $('talkSend').disabled=talkOff;
 document.querySelectorAll('#talkOpts .talk-opt').forEach(function(b){ b.disabled=talkOff; });
 }
-function openBuyer(fromWin){
-if(state.buyerOpen||state.soldThis) return;
-if(!fromWin && (state.pct<90||state.done||state.failed)) return;
-if(fromWin && state.sellLockPct>100){ toast('买家被你气走了，这头牛今天卖不出去了'); return; }
+function beginBuyer(b,fair,extra,sysText,openText,spottedText,okText){
 state.interacted=true; ensureAudio();
 if(AC && AC.state==='suspended') AC.resume();
 state.spraying=false; setWaterSound();
-state.buyerOpen=true; buyerPausedAt=performance.now();
-var fair=Math.round(rarity().coins*6*(0.55+0.45*state.pct/100)*(0.92+state.mood/400)/10)*10;
-var b=BUYERS[(Math.random()*BUYERS.length)|0];
+state.buyerOpen=true;
+/* pen time is already paused by setScene; only pause the wash clock here */
+buyerPausedAt=extra.penCow?0:performance.now();
 buyer={name:b.name,fair:fair,offer:0,spotted:false,patience:4,rounds:0,anger:6,
 temper:b.temper,friendlyUsed:0,warned:false,locked:false,finalSaid:false,
-fromWin:!!fromWin,done:false};
+fromWin:false,done:false,penCow:null,quality:state.pct};
+Object.keys(extra).forEach(function(k){ buyer[k]=extra[k]; });
 $('buyerChat').innerHTML='';
 $('buyerActions').style.display='';
 $('buyerResult').style.display='none';
 $('talkBox').style.display='';
 $('talkText').value='';
-buyerSay('sys','你把'+cow().breed+'牵到买家面前（清洁度 '+Math.floor(state.pct)+'%）');
-buyerSay('buyer',b.open);
+$('buyerNext').textContent=buyer.penCow?'回牛圈':'下一头';
+$('buyerShop').style.display=buyer.penCow?'none':'';
+buyerSay('sys',sysText);
+buyerSay('buyer',openText);
 if(Math.random()<spotChance()){
 buyer.spotted=true; buyer.anger=24;
 buyer.offer=fair*(0.34+Math.random()*0.14);
-buyerSay('buyer','等等——这牛身上<b>还有泥</b>！没洗干净就敢牵来卖？这个数，爱卖不卖。');
+buyerSay('buyer',spottedText);
 moo(0.7,1.1,true,'pain');
 } else {
 buyer.offer=fair*(0.84+Math.random()*0.12);
-buyerSay('buyer','嗯……看着挺干净。我先出 <b>'+Math.round(buyer.offer)+' 金币</b>，怎么样？');
+buyerSay('buyer',okText.replace('{offer}',Math.round(buyer.offer)));
 }
 $('buyerOverlay').classList.add('show');
 renderTalkOptions();
 renderBuyer(); renderHUD(); buzz(20);
+}
+function openBuyer(fromWin){
+if(state.buyerOpen||state.soldThis) return;
+if(!fromWin && (state.pct<90||state.done||state.failed)) return;
+if(fromWin && state.sellLockPct>100){ toast('买家被你气走了，这头牛今天卖不出去了'); return; }
+var fair=Math.round(rarity().coins*6*(0.55+0.45*state.pct/100)*(0.92+state.mood/400)/10)*10;
+var b=BUYERS[(Math.random()*BUYERS.length)|0];
+beginBuyer(b,fair,{fromWin:!!fromWin,quality:state.pct},
+'你把'+cow().breed+'牵到买家面前（清洁度 '+Math.floor(state.pct)+'%）',
+b.open,
+'等等——这牛身上<b>还有泥</b>！没洗干净就敢牵来卖？这个数，爱卖不卖。',
+'嗯……看着挺干净。我先出 <b>{offer} 金币</b>，怎么样？');
+}
+/* sell a cow straight from the breeding pen, same haggling game */
+function openPenBuyer(){
+if(state.buyerOpen||state.scene!=='pen'||!penSelected) return;
+var cowG=penSelected, u=cowG.userData;
+if(penDrag&&penDrag.cow===cowG){ penMsg('手里还捏着'+u.name+'呢，先放下再卖。'); return; }
+if(penPair&&(penPair.a===cowG||penPair.b===cowG)){ penMsg(u.name+'正谈恋爱呢，这会儿卖它太残忍了。'); return; }
+if(penCows.length<=1){ penMsg('牛圈就剩这一头了，留着它，卖了就没牛繁殖了。'); toast('最后一头牛不能卖'); return; }
+if(u.sellCooldown>0){ penMsg('买家刚被气走，'+Math.ceil(u.sellCooldown)+' 秒后才有新买家上门。'); return; }
+penMatePick=false;
+var b=BUYERS[(Math.random()*BUYERS.length)|0];
+var quality=Math.min(100,86+u.satiety*0.12+u.affection*0.3);
+beginBuyer(b,penCowValue(u),{penCow:cowG,quality:quality},
+'你把牛圈里的'+u.name+'（'+u.breed+'）牵到买家面前，估价约 '+penCowValue(u)+' 金币',
+u.growth<1?'哟，这小牛犊子挺精神。就是还没长开，我出这个数，养大了是我的事。'
+:'这牛养得不错，毛色、体格都在线。我先瞅瞅状态怎么样。',
+'等等——这牛<b>肚子瘪瘪的</b>，没喂饱就牵来卖？这个数，爱卖不卖。',
+'嗯……状态不错。我先出 <b>{offer} 金币</b>，怎么样？');
+track('牛圈卖牛谈判');
 }
 function closeBuyer(){
 $('buyerOverlay').classList.remove('show');
@@ -3008,6 +3335,29 @@ function acceptSale(){
 if(!buyer||buyer.done||!state.buyerOpen) return;
 track('卖牛成交');
 var price=Math.round(buyer.offer);
+if(buyer.penCow){
+/* pen sale: coins in, cow leaves the pen for good */
+track('牛圈卖牛成交');
+var cowG=buyer.penCow, pu=cowG.userData, pos=cowG.position.clone();
+buyer.done=true; state.sold++;
+state.coins+=price; state.totalEarned+=price;
+penCows=penCows.filter(function(c2){ return c2!==cowG; });
+penCowMeshes=penCowMeshes.filter(function(m){ return m.userData.penCow!==cowG; });
+penScene.remove(cowG);
+if(penSelected===cowG) penSelected=penCows[0]||null;
+if(penFollow===cowG) penFollow=null;
+buyerSay('buyer','<b>成交！</b>'+price+' 金币，'+pu.name+'我牵走了。合作愉快！');
+buyerSay('sys',pu.name+'回头哞了一声，跟着买家出了牛圈。');
+$('talkBox').style.display='none';
+$('buyerActions').style.display='none';
+$('buyerResult').style.display='';
+fanfare(); celebrateMoos(); buzz([60,40,60,40,120]);
+spawnHearts(pos.add(new THREE.Vector3(0,2.0,0)),12);
+penMsg(pu.name+'以 '+price+' 金币卖出去了。牛圈还剩 '+penCows.length+' 头'
++(penCows.length<=2?'，记得留一公一母繁殖。':'。'));
+renderBuyer(); renderHUD(); renderPenCard();
+return;
+}
 buyer.done=true; state.soldThis=true; state.sold++;
 state.coins+=price; state.lastCoins=(state.lastCoins||0)+price; state.totalEarned+=price;
 if(!buyer.fromWin &&!state.done){
@@ -3031,11 +3381,14 @@ log('<b>卖出去了！</b>'+cow().breed+'以 '+price+' 金币成交'
 renderBuyer(); renderHUD();
 }
 function buyerSpotCheck(mult){
-if(buyer.spotted||state.pct>=100) return false;
+if(buyer.spotted) return false;
+if(!buyer.penCow&&state.pct>=100) return false;
 if(Math.random()<spotChance()*mult){
 buyer.spotted=true; addAnger(20);
 buyer.offer*=0.38+Math.random()*0.12;
-buyerSay('buyer','哼，我凑近一看——<b>这儿还有泥！</b>没洗干净还想卖高价？报价改成这个数。');
+buyerSay('buyer',buyer.penCow
+?'哼，我凑近一看——这牛<b>肚子瘪瘪的</b>，没喂饱还想卖高价？报价改成这个数。'
+:'哼，我凑近一看——<b>这儿还有泥！</b>没洗干净还想卖高价？报价改成这个数。');
 moo(0.7,1.12,true,'pain'); buzz(45);
 return true;
 }
@@ -3053,6 +3406,13 @@ var TALK_BRAG=[
 '全程高压精洗加泡泡浴，这待遇，牛界五星级！',
 '你摸摸这皮毛，滑得苍蝇都站不住！',
 '这可是稀有品阶，洗得这么亮，错过这头没下头了！'];
+var TALK_BRAG_PEN=[
+'老板你看这体格，我天天拿好饲料喂，食槽里的胡萝卜玉米没断过！',
+'这牛血统纯正，父母都是我牛圈里的头牌，基因没得说！',
+'它跟人亲得很，叫名字就过来，牵回去都不用绳！',
+'你摸摸这膘，实打实的，不像有些牛是吹起来的！',
+'这可是稀有品阶，养到这么大不容易，错过这头没下头了！',
+'它吃嘛嘛香，身体倍儿棒，回去就能干活/配种！'];
 var TALK_FRIENDLY=[
 '老板，交个朋友，你再添一点，以后有好牛我第一个喊你。',
 '都是实在人，我也不多要，你看着再加一点，咱痛快成交。',
@@ -3068,7 +3428,7 @@ var box=$('talkOpts'); box.innerHTML='';
 if(!buyer||buyer.done) return;
 var ask=askPrice();
 var opts=[
-{kind:'brag',tag:'吹牛',text:pick(TALK_BRAG)},
+{kind:'brag',tag:'吹牛',text:pick(buyer.penCow?TALK_BRAG_PEN:TALK_BRAG)},
 {kind:'hard',tag:'还价',ask:ask,text:pick([
 '我开 '+ask+' 金币，少一分都不卖。',
 '别家都出到 '+ask+' 了，你看着办。',
@@ -3121,11 +3481,12 @@ return;
 if(kind==='brag'){
 if(buyer.spotted){
 addAnger(22); buyer.offer*=0.94;
-buyerSay('buyer','都看见泥了还吹？当我瞎啊？再吹我压价了！');
+buyerSay('buyer',buyer.penCow?'都看出来它饿着了还吹？当我瞎啊？再吹我压价了！'
+:'都看见泥了还吹？当我瞎啊？再吹我压价了！');
 buzz(40); return;
 }
 if(buyerSpotCheck(1.1)) return;
-if(Math.random()<0.52+(state.pct-90)*0.035){
+if(Math.random()<0.52+((buyer.quality||state.pct)-90)*0.035){
 buyer.offer=Math.min(buyer.fair*1.08,buyer.offer*(1.06+Math.random()*0.07));
 addAnger(-5);
 buyerSay('buyer',pick([
@@ -3158,7 +3519,7 @@ buyerSay('buyer','<b>'+ask+' 金币</b>？你当我是冤大头啊？狮子大�
 buzz(45); return;
 }
 var acceptP=ratio<=1?0.5:ratio<=1.12?0.3:0.12;
-acceptP+=(state.pct-95)*0.01-buyer.rounds*0.03-(buyer.spotted?0.14:0);
+acceptP+=((buyer.quality||state.pct)-95)*0.01-buyer.rounds*0.03-(buyer.spotted?0.14:0);
 if(Math.random()<acceptP){
 buyer.offer=ask; buyer.locked=true; buyer.dealPending=true;
 buyerSay('buyer','……行吧行吧，你这牛确实不错。就按你说的，<b>'+ask+' 金币</b>！');
@@ -3182,7 +3543,7 @@ var up=buyer.friendlyUsed>2?1.015:1.04+Math.random()*0.03;
 buyer.offer=Math.min(buyer.fair*1.05,buyer.offer*up);
 if(buyer.rounds<7) buyer.patience=Math.min(4,buyer.patience+1);
 buyerSay('buyer',buyer.spotted
-?'看在你态度好的份上……泥的事我就不计较了，<b>'+Math.round(buyer.offer)+' 金币</b>，不能再多了。'
+?'看在你态度好的份上……'+(buyer.penCow?'没喂饱':'泥')+'的事我就不计较了，<b>'+Math.round(buyer.offer)+' 金币</b>，不能再多了。'
 :pick([
 '哈哈，你这人会说话。行，我再添一点，<b>'+Math.round(buyer.offer)+' 金币</b>，交个朋友！',
 '就冲你这态度，我加一点，<b>'+Math.round(buyer.offer)+' 金币</b>。以后有好牛记得喊我。',
@@ -3244,13 +3605,22 @@ if(e.key==='Enter'){ e.preventDefault(); sendTalkText(); }
 });
 function buyerRampage(){
 buyer.locked=true;
-buyerSay('buyer','<b>你耍我？！</b>不卖了！大黄，给我撞他！！');
+buyerSay('buyer','<b>你耍我？！</b>不卖了！'+(buyer.penCow?buyer.penCow.userData.name:'大黄')+'，给我撞他！！');
 buyerSay('sys','买家一拍牛屁股，牛的眼睛红了……');
 moo(1,1.3,true,'pain'); buzz([90,50,90]);
 renderBuyer();
 setTimeout(function(){
 closeBuyer();
-startBuyerCharge();
+if(buyer&&buyer.penCow){
+/* pen version: the cow charges the fence toward you, buyer storms off */
+var cowG=buyer.penCow, pu=cowG.userData;
+pu.sellCooldown=20; pu.speedMul=3.4;
+penWalkTo(cowG,new THREE.Vector3(cowG.position.x*0.35,0,PEN_BOUNDS.z-0.2));
+penFollow=cowG;
+penMsg('买家气跑了，还放'+pu.name+'朝你冲过来！它撞到栏杆才停。20 秒内没新买家。');
+moo(1,1.25,true,'pain'); buzz([80,50,80,50,120]);
+renderPenCard();
+} else startBuyerCharge();
 },1150);
 }
 function startBuyerCharge(){
@@ -3264,14 +3634,20 @@ moo(1,1.3,true,'pain'); buzz([80,50,80,50,120]);
 }
 $('buyerLeave').addEventListener('click',function(){
 if(!buyer||buyer.done||buyer.locked) return;
-buyerSay('me','不卖了，我回去再洗洗。');
+buyerSay('me',buyer.penCow?'不卖了，我回去再养养。':'不卖了，我回去再洗洗。');
 setTimeout(function(){
 closeBuyer();
-log(buyer&&buyer.fromWin?'<b>先不卖。</b>牛还是你的。':
+if(buyer&&buyer.penCow){
+penMsg('没卖，'+buyer.penCow.userData.name+'还是你的。喂饱、养大、亲密度高了再卖，价更高。');
+renderPenCard();
+} else log(buyer&&buyer.fromWin?'<b>先不卖。</b>牛还是你的。':
 '<b>没卖，回去继续洗。</b>洗得越干净，买家越挑不出毛病，价越高。');
 },450);
 });
-$('buyerNext').addEventListener('click',function(){ closeBuyer(); nextCow();});
+$('buyerNext').addEventListener('click',function(){
+if(buyer&&buyer.penCow){ closeBuyer(); renderPenCard(); return; }
+closeBuyer(); nextCow();
+});
 $('buyerShop').addEventListener('click',function(){
 closeBuyer(); $('winOverlay').classList.remove('show');
 var panel=$('shopPanel');
